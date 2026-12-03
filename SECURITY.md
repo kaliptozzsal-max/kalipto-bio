@@ -15,7 +15,7 @@ private until a fix is out.
 - Telegram: [@kaliptoz](https://t.me/kaliptoz)
 
 Machine-readable contact details are published at
-[`/.well-known/security.txt`](https://www.kaliptosal.dev/.well-known/security.txt),
+[`/.well-known/security.txt`](https://kaliptosal.com/.well-known/security.txt),
 per [RFC 9116](https://www.rfc-editor.org/rfc/rfc9116).
 
 [gh-report]: https://github.com/kaliptozzsal-max/kalipto-bio/security/advisories/new
@@ -47,7 +47,7 @@ credited.
 
 In scope — this repository and the deployed site:
 
-- `www.kaliptosal.dev` and its API routes
+- `kaliptosal.com` and its API routes
 - Source code in this repository
 - The dependency chain, where an issue is actually reachable from this code
 
@@ -71,9 +71,9 @@ Out of scope:
 
 Documented deliberately, so they need not be re-reported:
 
-- **No Content-Security-Policy.** Next.js inlines hydration scripts, so a strict
-  CSP needs per-request nonces. This is a known gap, not an oversight — see the
-  note in `next.config.ts`.
+- **Static CSP uses `'unsafe-inline'`.** Next.js emits inline bootstrap and
+  hydration scripts on statically prerendered routes; per-request nonces are not
+  used where static caching is preserved.
 - **Contact form rate limiting is in-memory.** It is per-instance and resets on
   cold start, so on serverless it is a speed bump rather than a hard limit. A
   shared store would be needed to make it strict.

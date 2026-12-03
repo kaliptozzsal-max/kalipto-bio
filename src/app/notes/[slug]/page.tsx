@@ -19,6 +19,7 @@ import {
   getPrevNextNotes,
   getRelatedNotes,
 } from "@/lib/notes";
+import { safeJsonLd } from "@/lib/utils";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -156,7 +157,7 @@ export default async function NotePage({ params }: PageProps) {
 
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }}
         />
       </article>
     </>

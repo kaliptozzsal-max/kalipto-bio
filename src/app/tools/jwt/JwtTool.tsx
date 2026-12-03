@@ -15,33 +15,55 @@ type DecodedJwt = {
   issuedAt: string | null;
 };
 
+const MAX_JWT_CHARS = 65_536;
+
 function base64UrlDecode(str: string): string {
   const base64 = str.replace(/-/g, "+").replace(/_/g, "/");
   const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
-  return atob(padded);
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function safeTimestamp(epochSeconds: unknown): string | null {
+  if (typeof epochSeconds !== "number" || !Number.isFinite(epochSeconds)) return null;
+  const ms = epochSeconds * 1000;
+  if (Math.abs(ms) > 8.64e15) return null;
+  return new Date(ms).toISOString();
 }
 
 function decodeToken(token: string): DecodedJwt | null {
-  const parts = token.trim().split(".");
+  const trimmed = token.trim();
+  if (!trimmed || trimmed.length > MAX_JWT_CHARS) return null;
+
+  const parts = trimmed.split(".");
   if (parts.length !== 3) return null;
 
   try {
-    const header = JSON.stringify(JSON.parse(base64UrlDecode(parts[0])), null, 2);
-    const payloadRaw = JSON.parse(base64UrlDecode(parts[1]));
+    const parsedHeader = JSON.parse(base64UrlDecode(parts[0])) as unknown;
+    const parsedPayload = JSON.parse(base64UrlDecode(parts[1])) as unknown;
+    if (
+      !parsedHeader ||
+      typeof parsedHeader !== "object" ||
+      Array.isArray(parsedHeader) ||
+      !parsedPayload ||
+      typeof parsedPayload !== "object" ||
+      Array.isArray(parsedPayload)
+    ) {
+      return null;
+    }
+
+    const header = JSON.stringify(parsedHeader, null, 2);
+    const payloadRaw = parsedPayload as Record<string, unknown>;
     const payload = JSON.stringify(payloadRaw, null, 2);
     const signature = parts[2];
 
-    let expired: boolean | null = null;
-    let expiresAt: string | null = null;
-    let issuedAt: string | null = null;
-
-    if (typeof payloadRaw.exp === "number") {
-      expiresAt = new Date(payloadRaw.exp * 1000).toISOString();
-      expired = Date.now() > payloadRaw.exp * 1000;
-    }
-    if (typeof payloadRaw.iat === "number") {
-      issuedAt = new Date(payloadRaw.iat * 1000).toISOString();
-    }
+    const expiresAt = safeTimestamp(payloadRaw.exp);
+    const expired =
+      expiresAt !== null && typeof payloadRaw.exp === "number"
+        ? Date.now() > payloadRaw.exp * 1000
+        : null;
+    const issuedAt = safeTimestamp(payloadRaw.iat);
 
     return { header, payload, signature, expired, expiresAt, issuedAt };
   } catch {

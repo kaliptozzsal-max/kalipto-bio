@@ -1,10 +1,18 @@
+"use client";
+
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { brandValues } from "@/data/site";
+import { siteConfig } from "@/data/site";
+import { aboutCopy, heroCopy } from "@/data/translations";
 
 export function About() {
+  const { locale } = useLocale();
+  const copy = aboutCopy[locale];
+  const displayName = heroCopy[locale].name;
+
   return (
     <section
       id="about"
@@ -13,14 +21,15 @@ export function About() {
     >
       <Container>
         <SectionHeading
-          eyebrow="About"
+          eyebrow={copy.eyebrow}
           id="about-title"
           title={
             <>
-              About <span className="text-gradient">Kalipto</span>
+              {copy.titleBefore}{" "}
+              <span className="text-gradient">{copy.titleAccent}</span>
             </>
           }
-          subtitle="A short introduction to how I work and what keeps me interested."
+          subtitle={copy.subtitle}
         />
 
         <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-6 lg:mt-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
@@ -28,22 +37,21 @@ export function About() {
             <GlassCard
               interactive={false}
               className="h-full p-8 sm:p-10"
-              accent="from-electric-500/12 via-electric-500/4 to-transparent"
+              accent="from-electric-400/10 via-electric-400/4 to-transparent"
             >
-              <div className="space-y-6 text-[0.9375rem] leading-relaxed text-ink-muted sm:text-[1.0625rem] sm:leading-[1.75]">
+              <div className="space-y-6 text-[0.9375rem] leading-relaxed text-ink-muted sm:text-[1.0625rem] sm:leading-[1.8]">
                 <p>
-                  I am a technology enthusiast passionate about cybersecurity,
-                  artificial intelligence, automation, and software engineering.
-                  My work combines modern development practices with continuous
-                  research into security, cloud infrastructure, and intelligent
-                  systems.
+                  {copy.p1Before}{" "}
+                  <strong className="font-semibold text-ink">
+                    {displayName}
+                  </strong>{" "}
+                  {copy.p1Mid}{" "}
+                  <span className="font-medium text-electric-200">
+                    {siteConfig.alias}
+                  </span>
+                  {copy.p1After}
                 </p>
-                <p>
-                  I enjoy building AI applications, APIs, automation platforms,
-                  developer tools, and solutions for healthcare technology. I
-                  believe technology should simplify complex problems while
-                  remaining secure, reliable, and user-focused.
-                </p>
+                <p>{copy.p2}</p>
               </div>
             </GlassCard>
           </Reveal>
@@ -53,7 +61,7 @@ export function About() {
             stagger={0.06}
             className="grid gap-4 sm:grid-cols-2"
           >
-            {brandValues.map((value) => (
+            {copy.values.map((value) => (
               <RevealItem
                 key={value.title}
                 as="li"

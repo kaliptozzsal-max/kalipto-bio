@@ -22,7 +22,7 @@ export const focusAreas: readonly FocusArea[] = [
   {
     id: "security",
     title: "Web & API Security",
-    body: "Learning to read an application the way an attacker would: how authentication, authorisation and input handling break, and how to describe a finding clearly enough to be acted on. Most of my time here goes into practice targets and reading write-ups.",
+    body: "Honestly, I failed on much of my early cybersecurity journey, especially in bug bounty, where quiet nights often ended without a valid finding. Falling short hurt, yet it humbled me and turned my focus back toward patient fundamentals, practice targets, and studying every root cause carefully.",
     icon: "shield",
     accent: "from-electric-500/20 via-electric-400/8 to-transparent",
     tools: [
@@ -35,7 +35,7 @@ export const focusAreas: readonly FocusArea[] = [
   {
     id: "ai",
     title: "AI Engineering",
-    body: "Building small, useful things with language models — retrieval over my own documents, prompts that hold up when inputs vary, and agents that call tools instead of guessing. Running open-weight models locally to understand the tradeoffs against hosted APIs.",
+    body: "Building small, useful things with language models: retrieval over my own documents, prompts that hold up when inputs vary, and agents that call tools instead of guessing. Running open-weight models locally to understand the tradeoffs against hosted APIs.",
     icon: "brain",
     accent: "from-cyber-violet/20 via-cyber-violet/8 to-transparent",
     tools: [
@@ -73,7 +73,7 @@ export const focusAreas: readonly FocusArea[] = [
   {
     id: "clinical",
     title: "Clinical Engineering",
-    body: "The area where careful process matters most. Working with medical equipment — maintenance, equipment management and biomedical systems — and looking for the places where software could reduce manual, error-prone steps.",
+    body: "The area where careful process matters most. Working with medical equipment, maintenance, equipment management, and biomedical systems, while looking for places where software can reduce manual errors.",
     icon: "pulse",
     accent: "from-emerald-400/20 via-emerald-400/8 to-transparent",
     tools: [

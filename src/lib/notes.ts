@@ -41,6 +41,15 @@ type Frontmatter = {
 };
 
 const WORDS_PER_MINUTE = 210;
+const SAFE_SLUG = /^[a-z0-9][a-z0-9_-]*$/i;
+
+function resolveNotePath(slug: string): string | null {
+  if (!SAFE_SLUG.test(slug)) return null;
+  const baseDir = path.resolve(NOTES_DIR);
+  const resolved = path.resolve(baseDir, `${slug}.mdx`);
+  if (!resolved.startsWith(`${baseDir}${path.sep}`)) return null;
+  return resolved;
+}
 
 function readingMinutesOf(body: string): number {
   const words = body.trim().split(/\s+/).filter(Boolean).length;
@@ -249,7 +258,8 @@ export type TocEntry = {
 };
 
 export function extractToc(slug: string): TocEntry[] {
-  const filePath = path.join(NOTES_DIR, `${slug}.mdx`);
+  const filePath = resolveNotePath(slug);
+  if (!filePath) return [];
 
   let raw: string;
   try {

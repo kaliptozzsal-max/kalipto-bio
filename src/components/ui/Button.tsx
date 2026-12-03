@@ -17,12 +17,12 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "border-electric-500/60 bg-gradient-to-br from-electric-600 to-electric-700 text-white " +
-    "shadow-[0_14px_34px_-18px_rgba(201,31,54,0.85)] " +
-    "hover:border-electric-400/70 hover:shadow-[0_18px_42px_-18px_rgba(201,31,54,0.95)]",
+    "border-electric-400/50 bg-gradient-to-br from-electric-600 to-electric-700 text-white " +
+    "shadow-[0_14px_34px_-18px_var(--color-electric-500)] " +
+    "hover:border-electric-300/70 hover:shadow-[0_18px_42px_-16px_var(--color-electric-400)]",
   secondary:
     "border-hairline-strong bg-white/[0.045] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] " +
-    "hover:border-white/[0.22] hover:bg-white/[0.075]",
+    "hover:border-electric-300/40 hover:bg-white/[0.075]",
   ghost:
     "border-transparent bg-transparent text-ink-muted hover:bg-white/[0.05] hover:text-ink",
 };

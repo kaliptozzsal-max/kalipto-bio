@@ -1,10 +1,11 @@
-import { Suspense } from "react";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { CurrentFocus } from "@/components/sections/CurrentFocus";
 import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
+import { Memories } from "@/components/sections/Memories";
+import { Methodology } from "@/components/sections/Methodology";
 import { Skills } from "@/components/sections/Skills";
+import { Sponsors } from "@/components/sections/Sponsors";
 import { TechStack } from "@/components/sections/TechStack";
 
 export default function HomePage() {
@@ -12,11 +13,11 @@ export default function HomePage() {
     <>
       <Hero />
       <About />
+      <Memories />
+      <Sponsors />
       <Skills />
       <CurrentFocus />
-      <Suspense fallback={null}>
-        <Projects />
-      </Suspense>
+      <Methodology />
       <TechStack />
       <Contact />
     </>

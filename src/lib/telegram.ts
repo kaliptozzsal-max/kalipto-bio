@@ -109,12 +109,8 @@ export async function sendTelegramMessage(
     });
 
     if (!response.ok) {
-      // Telegram returns a JSON body with `description` on failure. Log it, but
-      // keep it server-side: it can echo parts of the request.
-      const detail = await response.text().catch(() => "");
       console.error(
         `[telegram] sendMessage failed: ${response.status} ${response.statusText}`,
-        detail.slice(0, 500),
       );
       return { ok: false, reason: `http-${response.status}` };
     }
@@ -122,9 +118,11 @@ export async function sendTelegramMessage(
     return { ok: true };
   } catch (error) {
     const aborted = error instanceof Error && error.name === "AbortError";
+    // Log only the error name so the bot token URL path never reaches logs.
     console.error(
-      aborted ? "[telegram] sendMessage timed out" : "[telegram] sendMessage threw",
-      error,
+      aborted
+        ? "[telegram] sendMessage timed out"
+        : `[telegram] sendMessage failed (${error instanceof Error ? error.name : "unknown"})`,
     );
     return { ok: false, reason: aborted ? "timeout" : "network" };
   } finally {

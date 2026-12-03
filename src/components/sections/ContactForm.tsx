@@ -2,6 +2,7 @@
 
 import { AnimatePresence, m } from "framer-motion";
 import { useId, useState } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Button } from "@/components/ui/Button";
 import {
   AlertIcon,
@@ -9,6 +10,7 @@ import {
   CheckCircleIcon,
   SpinnerIcon,
 } from "@/components/ui/Icon";
+import { contactCopy } from "@/data/translations";
 import {
   CONTACT_LIMITS,
   EMPTY_CONTACT,
@@ -91,6 +93,8 @@ const inputBad =
 
 export function ContactForm() {
   const formId = useId();
+  const { locale } = useLocale();
+  const formCopy = contactCopy[locale].form;
   const [values, setValues] = useState<ContactInput>(EMPTY_CONTACT);
   const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -194,7 +198,9 @@ export function ContactForm() {
           transition={{ delay: 0.2, duration: 0.4, ease: easeOut }}
           className="flex flex-col items-center gap-2"
         >
-          <p className="text-[1.0625rem] font-semibold text-ink">Thank you</p>
+          <p className="text-[1.0625rem] font-semibold text-ink">
+            {formCopy.thankYou}
+          </p>
           <p className="max-w-sm text-[0.875rem] leading-relaxed text-ink-muted">
             {feedback}
           </p>
@@ -213,7 +219,7 @@ export function ContactForm() {
               setFeedback("");
             }}
           >
-            Send another message
+            {formCopy.sendAnother}
           </Button>
         </m.div>
       </div>
@@ -241,6 +247,13 @@ export function ContactForm() {
         {fields.map((field) => {
           const error = errors[field.name];
           const inputId = `${formId}-${field.name}`;
+          const labelText = formCopy[field.name];
+          const placeholderText =
+            field.name === "name"
+              ? formCopy.namePlaceholder
+              : field.name === "email"
+                ? formCopy.emailPlaceholder
+                : formCopy.subjectPlaceholder;
 
           return (
             <div
@@ -254,7 +267,7 @@ export function ContactForm() {
                 htmlFor={inputId}
                 className="text-[0.75rem] font-medium tracking-[0.08em] text-ink-muted uppercase"
               >
-                {field.label}
+                {labelText}
                 <span aria-hidden="true" className="ml-1 text-electric-400">
                   *
                 </span>
@@ -270,7 +283,7 @@ export function ContactForm() {
                 autoCapitalize={field.autoCapitalize}
                 autoCorrect={field.autoCorrect}
                 spellCheck={field.spellCheck}
-                placeholder={field.placeholder}
+                placeholder={placeholderText}
                 value={values[field.name]}
                 onChange={update(field.name)}
                 onBlur={validateOnBlur(field.name)}
@@ -303,7 +316,7 @@ export function ContactForm() {
           htmlFor={`${formId}-message`}
           className="text-[0.75rem] font-medium tracking-[0.08em] text-ink-muted uppercase"
         >
-          Message
+          {formCopy.message}
           <span aria-hidden="true" className="ml-1 text-electric-400">
             *
           </span>
@@ -313,7 +326,7 @@ export function ContactForm() {
           name="message"
           required
           rows={6}
-          placeholder="Tell me what you're working on."
+          placeholder={formCopy.messagePlaceholder}
           value={values.message}
           onChange={update("message")}
           onBlur={validateOnBlur("message")}
@@ -344,7 +357,8 @@ export function ContactForm() {
             className="text-[0.75rem] text-ink-faint"
           >
             {values.message.trim().length}/{CONTACT_LIMITS.message.max}{" "}
-            characters — {CONTACT_LIMITS.message.min} minimum.
+            {formCopy.characters} {CONTACT_LIMITS.message.min}{" "}
+            {formCopy.minSuffix}
           </p>
         )}
       </div>
@@ -363,11 +377,11 @@ export function ContactForm() {
           }
           className="w-full sm:w-auto"
         >
-          {isSubmitting ? "Sending…" : "Send message"}
+          {isSubmitting ? formCopy.sendingBtn : formCopy.sendBtn}
         </Button>
 
         <p className="text-[0.75rem] leading-relaxed text-ink-faint">
-          Your details are only used to reply to this message.
+          {formCopy.privacyNote}
         </p>
       </div>
 

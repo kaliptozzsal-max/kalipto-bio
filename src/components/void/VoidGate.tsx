@@ -4,9 +4,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { contactChannels } from "@/data/site";
 import styles from "./Void.module.css";
 
-const STORAGE_KEY = "kalipto:void:v1";
-const UNLOCK_TOKEN = "879580cb60e31be1e838eec046cdcf8f";
-
 type Gate = "checking" | "locked" | "open";
 
 const bootLines = [
@@ -25,17 +22,20 @@ export function VoidGate() {
   const [bootIndex, setBootIndex] = useState(0);
   const bootTimer = useRef<number | null>(null);
 
-  // Decide gate state on mount (client-only; server always renders "checking").
+  // Verify HttpOnly session cookie with the server after mount.
   useEffect(() => {
-    // One-time sync of a browser storage value into state after hydration.
-    let unlocked = false;
-    try {
-      unlocked = window.localStorage.getItem(STORAGE_KEY) === UNLOCK_TOKEN;
-    } catch {
-      unlocked = false;
-    }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setGate(unlocked ? "open" : "locked");
+    let active = true;
+    fetch("/api/void/enter", { cache: "no-store" })
+      .then((res) => (res.ok ? (res.json() as Promise<{ open?: boolean }>) : { open: false }))
+      .then((data) => {
+        if (active) setGate(data.open ? "open" : "locked");
+      })
+      .catch(() => {
+        if (active) setGate("locked");
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Boot sequence typewriter once the void opens. The interval is the external
@@ -70,21 +70,16 @@ export function VoidGate() {
       });
       const result = (await response.json()) as {
         ok?: boolean;
-        token?: string;
         message?: string;
       };
 
-      if (!response.ok || !result.ok || !result.token) {
+      if (!response.ok || !result.ok) {
         setError(result.message ?? "The void rejects you.");
         return;
       }
 
-      try {
-        window.localStorage.setItem(STORAGE_KEY, result.token);
-      } catch {
-        // If storage is blocked, still open for this session.
-      }
       setFlag("");
+      setBootIndex(0);
       setGate("open");
     } catch {
       setError("Connection to the void failed.");
@@ -93,12 +88,13 @@ export function VoidGate() {
     }
   }
 
-  function seal() {
+  async function seal() {
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      await fetch("/api/void/enter", { method: "DELETE" });
     } catch {
-      // ignore
+      // Fall through and lock the view regardless.
     }
+    setBootIndex(0);
     setGate("locked");
   }
 

@@ -1,8 +1,7 @@
 import { ImageResponse } from "next/og";
 
 /**
- * Apple touch icon — opaque, square, no transparency. Flat fill rather than a
- * gradient so the PNG stays a couple of kilobytes.
+ * Apple touch icon — opaque, square, no transparency.
  */
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
@@ -17,7 +16,7 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#010101",
+          background: "#0f0d0b",
         }}
       >
         <div
@@ -27,15 +26,15 @@ export default function AppleIcon() {
             justifyContent: "center",
             width: 132,
             height: 132,
-            borderRadius: 40,
-            border: "6px solid #990000",
-            color: "#ff6b6b",
-            fontSize: 86,
+            borderRadius: 32,
+            border: "5px solid #b99352",
+            color: "#f5f0e6",
+            fontSize: 64,
             fontWeight: 700,
-            letterSpacing: "-0.06em",
+            letterSpacing: "-0.04em",
           }}
         >
-          K
+          VS
         </div>
       </div>
     ),

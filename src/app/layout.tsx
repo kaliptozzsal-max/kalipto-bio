@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import { SiteBackground } from "@/components/background/SiteBackground";
+import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { VisibilityFlag } from "@/components/util/VisibilityFlag";
 import { profileUrls, siteConfig } from "@/data/site";
 import { getNavLinks } from "@/lib/navigation";
+import { safeJsonLd } from "@/lib/utils";
 import "./globals.css";
 
 /*
@@ -27,8 +29,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.tagline}`,
-    template: `%s — ${siteConfig.name}`,
+    default: `${siteConfig.name} | ${siteConfig.tagline}`,
+    template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
@@ -43,12 +45,12 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.tagline}`,
+    title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
   robots: {
@@ -66,7 +68,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070607",
+  themeColor: "#0f0d0b",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -98,8 +100,7 @@ function StructuredData() {
   return (
     <script
       type="application/ld+json"
-      // Serialised from static, developer-authored data only.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(json) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(json) }}
     />
   );
 }
@@ -120,6 +121,8 @@ export default function RootLayout({
     type: "font/woff2",
     crossOrigin: "anonymous",
   });
+
+  const navLinks = getNavLinks();
 
   return (
     <html
@@ -154,15 +157,17 @@ export default function RootLayout({
 
         <VisibilityFlag />
         <MotionProvider>
-          <SiteBackground />
-          {/* Navigation is derived on the server — see lib/navigation.ts */}
-          <Navbar links={getNavLinks()} />
+          <LocaleProvider>
+            <SiteBackground />
+            {/* Navigation is derived on the server — see lib/navigation.ts */}
+            <Navbar links={navLinks} />
 
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
+            <main id="main" tabIndex={-1}>
+              {children}
+            </main>
 
-          <Footer />
+            <Footer links={navLinks} />
+          </LocaleProvider>
         </MotionProvider>
 
         <StructuredData />

@@ -2,22 +2,21 @@
 
 import { useEffect, useRef } from "react";
 
-type Particle = { x: number; y: number; vx: number; vy: number; r: number; a: number };
+type Particle = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  r: number;
+  a: number;
+  phase: number;
+};
 
 /**
- * Small drifting particles on a canvas.
- *
- * Kept deliberately restrained — no connecting lines, low opacity, slow drift —
- * so it reads as texture rather than decoration competing with the content.
- *
- * Performance and accessibility:
- * - Work starts only once the browser is idle, so it never competes with the
- *   first paint.
- * - `prefers-reduced-motion` draws one static frame instead of animating.
- * - Paused via IntersectionObserver when scrolled away and on tab blur.
- * - Device pixel ratio is capped at 2 to avoid wasting fill rate on 3x panels.
+ * Gently twinkling starfield and warm dust particles synchronized to the
+ * active heritage palette (`brass`, `oxford`, `crimson`).
  */
-export function Particles({ density = 46 }: { density?: number }) {
+export function Particles({ density = 54 }: { density?: number }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -30,15 +29,6 @@ export function Particles({ density = 46 }: { density?: number }) {
     const reduceMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-
-    /*
-     * On phones the canvas is skipped entirely rather than merely thinned.
-     *
-     * It is pure texture at this size — a handful of 1px dots behind a mesh
-     * gradient, several blur layers and a noise overlay — so nobody can tell it
-     * is gone, while a per-frame redraw plus a full-screen composite is real
-     * work on a mobile GPU during scroll.
-     */
     const smallScreen = window.matchMedia("(max-width: 639px)").matches;
     if (smallScreen) return;
 
@@ -48,6 +38,7 @@ export function Particles({ density = 46 }: { density?: number }) {
     let frame = 0;
     let visible = true;
     let disposed = false;
+    let clock = 0;
 
     const setup = () => {
       const rect = canvas.getBoundingClientRect();
@@ -59,22 +50,34 @@ export function Particles({ density = 46 }: { density?: number }) {
       canvas.height = Math.floor(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.round(density * Math.min(1, Math.max(0.45, width / 1440)));
+      const count = Math.round(
+        density * Math.min(1, Math.max(0.45, width / 1440)),
+      );
 
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.14,
+        vx: (Math.random() - 0.5) * 0.16,
         vy: (Math.random() - 0.5) * 0.14,
-        r: Math.random() * 1.3 + 0.5,
-        a: Math.random() * 0.32 + 0.12,
+        r: Math.random() * 1.4 + 0.5,
+        a: Math.random() * 0.36 + 0.14,
+        phase: Math.random() * Math.PI * 2,
       }));
     };
 
     const draw = () => {
       context.clearRect(0, 0, width, height);
+      const theme = document.documentElement.dataset.heritageStyle;
+      const rgb =
+        theme === "oxford"
+          ? "205, 222, 248"
+          : theme === "crimson"
+            ? "248, 204, 212"
+            : "229, 207, 164";
+
       for (const p of particles) {
-        context.fillStyle = `rgba(190, 220, 255, ${p.a})`;
+        const twinkle = 0.72 + 0.28 * Math.sin(clock * 1.6 + p.phase);
+        context.fillStyle = `rgba(${rgb}, ${p.a * twinkle})`;
         context.beginPath();
         context.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         context.fill();
@@ -83,6 +86,7 @@ export function Particles({ density = 46 }: { density?: number }) {
 
     const step = () => {
       if (disposed) return;
+      clock += 0.016;
 
       for (const p of particles) {
         p.x += p.vx;
@@ -94,7 +98,8 @@ export function Particles({ density = 46 }: { density?: number }) {
       }
 
       draw();
-      frame = visible && !document.hidden ? window.requestAnimationFrame(step) : 0;
+      frame =
+        visible && !document.hidden ? window.requestAnimationFrame(step) : 0;
     };
 
     const start = () => {

@@ -54,6 +54,22 @@ const BLOCKED_UA = [
   "ccbot",
   "claudebot",
   "dataforseo",
+  "nuclei",
+  "httpx",
+  "subfinder",
+  "amass",
+  "zmap",
+  "whatweb",
+  "openvas",
+  "hydra",
+  "perplexitybot",
+  "oai-searchbot",
+  "chatgpt-user",
+  "anthropic-ai",
+  "google-extended",
+  "meta-externalagent",
+  "amazonbot",
+  "cohere-ai",
 ];
 
 // Search engines we always allow through, even though they are bots.
@@ -74,24 +90,81 @@ const BLOCKED_PATH = [
   "/xmlrpc.php",
   "/.env",
   "/.git",
+  "/.hg",
+  "/.svn",
+  "/.bzr",
   "/.aws",
+  "/.ssh",
+  "/.htaccess",
+  "/.htpasswd",
+  "/.ds_store",
+  "/.vscode",
+  "/.idea",
   "/phpmyadmin",
   "/phpinfo",
   "/administrator",
   "/vendor/phpunit",
-  "/.ssh",
   "/config.php",
   "/shell",
   "/cgi-bin",
+  "/actuator",
+  "/server-status",
+  "/server-info",
+  "/metrics",
+  "/graphql",
+  "/swagger",
+  "/api-docs",
+  "/backup",
+  "/dump.sql",
+  "/db.sql",
 ];
+
+function isCrossSiteMutation(request: NextRequest, path: string): boolean {
+  if (!path.startsWith("/api/")) return false;
+  if (request.method === "GET" || request.method === "HEAD" || request.method === "OPTIONS") {
+    return false;
+  }
+
+  const fetchSite = request.headers.get("sec-fetch-site")?.toLowerCase();
+  if (fetchSite === "cross-site") return true;
+
+  const origin = request.headers.get("origin")?.trim();
+  if (!origin) return false;
+
+  try {
+    const originHost = new URL(origin).host.toLowerCase();
+    const requestHost = (
+      request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+      request.headers.get("host")?.split(",")[0]?.trim() ||
+      ""
+    ).toLowerCase();
+    return Boolean(requestHost) && originHost !== requestHost;
+  } catch {
+    return true;
+  }
+}
 
 export function proxy(request: NextRequest) {
   const ua = request.headers.get("user-agent")?.toLowerCase() ?? "";
   const path = request.nextUrl.pathname.toLowerCase();
+  const rawUrl = request.url.toLowerCase();
 
-  // 1. Block obvious exploit-scanning paths with a plain 404.
-  if (BLOCKED_PATH.some((p) => path.startsWith(p) || path.includes(p))) {
+  // 1. Reject path traversal / null-byte probes and obvious scanner paths with 404.
+  if (
+    rawUrl.includes("%00") ||
+    path.includes("..") ||
+    rawUrl.includes("%2e%2e") ||
+    BLOCKED_PATH.some((p) => path.startsWith(p) || path.includes(p))
+  ) {
     return new NextResponse("Not found", { status: 404 });
+  }
+
+  // 2. Reject cross-site state-changing API requests at the edge.
+  if (isCrossSiteMutation(request, path)) {
+    return new NextResponse("Forbidden", {
+      status: 403,
+      headers: { "Cache-Control": "no-store" },
+    });
   }
 
   const isAllowedBot = ALLOWED_BOTS.some((b) => ua.includes(b));

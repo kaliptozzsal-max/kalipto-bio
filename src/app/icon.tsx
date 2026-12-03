@@ -2,10 +2,6 @@ import { ImageResponse } from "next/og";
 
 /**
  * Generated favicon.
- *
- * Kept small and flat on purpose: this is fetched during the initial page load,
- * so a gradient-heavy 512px PNG would spend tens of kilobytes of critical-path
- * bandwidth on a 16px glyph.
  */
 export const size = { width: 48, height: 48 };
 export const contentType = "image/png";
@@ -20,14 +16,15 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#010101",
-          color: "#ff2d2d",
-          fontSize: 38,
+          background: "#0f0d0b",
+          color: "#d1b278",
+          fontSize: 22,
           fontWeight: 700,
-          letterSpacing: "-0.06em",
+          letterSpacing: "-0.04em",
+          border: "2px solid #82222c",
         }}
       >
-        K
+        VS
       </div>
     ),
     size,

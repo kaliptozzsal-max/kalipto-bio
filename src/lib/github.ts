@@ -59,6 +59,20 @@ const MAX_REPOS = 6;
  */
 const GITHUB_TIMEOUT_MS = 6000;
 
+function safeHttpUrl(raw: string | null | undefined): string | null {
+  const trimmed = raw?.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
 /** fetch() with an abort-based timeout. Rejects on timeout so callers can catch. */
 async function fetchWithTimeout(
   url: string,
@@ -165,8 +179,8 @@ export async function fetchRepos(): Promise<Repo[]> {
           id: repo.id,
           name: repo.name,
           description: repo.description,
-          url: repo.html_url,
-          demoUrl: repo.homepage?.trim() ? repo.homepage.trim() : null,
+          url: safeHttpUrl(repo.html_url) ?? `https://github.com/${encodeURIComponent(username)}`,
+          demoUrl: safeHttpUrl(repo.homepage),
           language: repo.language,
           stars: repo.stargazers_count,
           forks: repo.forks_count,
@@ -175,7 +189,9 @@ export async function fetchRepos(): Promise<Repo[]> {
         }),
       );
   } catch (error) {
-    console.warn("[github] request failed — hiding the projects section.", error);
+    console.warn(
+      `[github] request failed (${error instanceof Error ? error.name : "unknown"}) — hiding the projects section.`,
+    );
     return [];
   }
 }
@@ -364,7 +380,9 @@ export async function fetchAllRepos(): Promise<FullRepo[]> {
       page += 1;
     }
   } catch (error) {
-    console.warn("[github] fetchAllRepos failed.", error);
+    console.warn(
+      `[github] fetchAllRepos failed (${error instanceof Error ? error.name : "unknown"}).`,
+    );
     return [];
   }
 
@@ -383,9 +401,9 @@ export async function fetchAllRepos(): Promise<FullRepo[]> {
       name: repo.name,
       fullName: repo.full_name,
       description: repo.description,
-      url: repo.html_url,
-      cloneUrl: repo.clone_url,
-      demoUrl: repo.homepage?.trim() || null,
+      url: safeHttpUrl(repo.html_url) ?? `https://github.com/${encodeURIComponent(username)}`,
+      cloneUrl: safeHttpUrl(repo.clone_url) ?? `https://github.com/${encodeURIComponent(username)}.git`,
+      demoUrl: safeHttpUrl(repo.homepage),
       language: repo.language,
       stars: repo.stargazers_count,
       forks: repo.forks_count,

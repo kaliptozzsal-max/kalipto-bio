@@ -4,7 +4,12 @@ import { m, useScroll } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { Magnetic } from "@/components/motion/Magnetic";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { ThemeStyleSwitcher } from "@/components/ui/ThemeStyleSwitcher";
 import { siteConfig } from "@/data/site";
+import { heroCopy, navLabels } from "@/data/translations";
 import type { NavLink } from "@/lib/navigation";
 import { easeOut } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -18,6 +23,9 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const drawerId = useId();
+  const { locale } = useLocale();
+  const labels = navLabels[locale];
+  const displayName = heroCopy[locale].name;
 
   const [condensed, setCondensed] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -121,7 +129,7 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
         <m.div
           aria-hidden="true"
           style={{ scaleX: scrollYProgress }}
-          className="absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-electric-500 via-cyber-cyan to-electric-400"
+          className="absolute inset-x-0 top-0 h-0.5 origin-left bg-gradient-to-r from-electric-500 via-electric-300 to-electric-400"
         />
 
         <div
@@ -145,26 +153,30 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
           >
             <a
               href={isHome ? "#top" : "/"}
-              className="group flex min-h-11 items-center gap-2.5 rounded-full py-1 pr-2 text-[0.9375rem] font-semibold tracking-tight"
+              className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap"
             >
               <span
                 aria-hidden="true"
                 className="relative grid size-8 shrink-0 place-items-center rounded-xl bg-electric-500/15 ring-1 ring-electric-400/40"
               >
-                <span className="font-mono text-xs font-bold text-electric-300">
-                  K
+                <span className="font-[family-name:var(--font-serif)] text-xs font-bold tracking-tight text-electric-200">
+                  {siteConfig.monogram}
                 </span>
-                <span className="absolute inset-0 rounded-xl bg-electric-400/25 opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="absolute inset-0 rounded-xl bg-electric-400/20 opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100" />
               </span>
-              <span>{siteConfig.name}</span>
+              <span className="font-[family-name:var(--font-serif)] tracking-tight">
+                {displayName}
+              </span>
             </a>
 
-            <ul className="hidden items-center gap-1 xl:flex">
+            <ul className="hidden items-center gap-0.5 xl:flex">
               {links.map((link) => {
                 const isActive =
                   link.kind === "anchor"
                     ? isHome && active === link.href.replace("#", "")
                     : pathname.startsWith(link.href);
+
+                const translatedLabel = labels[link.label] ?? link.label;
 
                 const inner = (
                   <>
@@ -177,14 +189,14 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
                           : "scale-90 border-transparent bg-transparent opacity-0",
                       )}
                     />
-                    {link.label}
+                    {translatedLabel}
                   </>
                 );
 
                 // h-11 on tablet clears the touch minimum; pinned back to the
                 // original h-9 from lg so the desktop bar is unchanged.
                 const className = cn(
-                  "relative inline-flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium transition-colors duration-300 lg:h-9",
+                  "relative inline-flex h-11 items-center whitespace-nowrap rounded-full px-2.5 text-[0.8125rem] font-medium transition-colors duration-300 lg:h-9",
                   isActive ? "text-ink" : "text-ink-muted hover:text-ink",
                 );
 
@@ -215,13 +227,17 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
               })}
             </ul>
 
-            <div className="flex items-center gap-2">
-              <a
-                href={isHome ? "#contact" : "/#contact"}
-                className="hidden h-11 items-center rounded-full bg-gradient-to-br from-electric-600 to-electric-700 px-4 text-[0.8125rem] font-medium text-white shadow-[0_8px_24px_-12px_rgba(201,31,54,0.9)] transition-shadow duration-300 hover:shadow-[0_14px_34px_-10px_rgba(201,31,54,1)] sm:inline-flex lg:h-9"
-              >
-                Get in touch
-              </a>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <LanguageSwitcher className="hidden sm:inline-flex" />
+              <ThemeStyleSwitcher compact />
+              <Magnetic className="hidden shrink-0 sm:inline-flex">
+                <a
+                  href={isHome ? "#contact" : "/#contact"}
+                  className="inline-flex h-11 items-center whitespace-nowrap rounded-full border border-electric-400/45 bg-gradient-to-br from-electric-600 to-electric-700 px-3.5 text-[0.8125rem] font-medium text-white shadow-[0_8px_24px_-12px_var(--color-electric-500)] transition-all duration-300 hover:border-electric-300/70 hover:shadow-[0_12px_30px_-10px_var(--color-electric-400)] lg:h-9"
+                >
+                  {labels.cta}
+                </a>
+              </Magnetic>
 
               <MenuToggle
                 ref={toggleRef}

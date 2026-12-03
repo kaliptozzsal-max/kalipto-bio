@@ -61,7 +61,7 @@ export function MouseSpotlight() {
     <div
       ref={ref}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 opacity-[var(--spotlight-opacity,0)] transition-opacity duration-700 [background:radial-gradient(28rem_28rem_at_var(--spotlight-x,50%)_var(--spotlight-y,50%),rgba(10,132,255,0.10),transparent_70%)]"
+      className="pointer-events-none absolute inset-0 opacity-[var(--spotlight-opacity,0)] transition-opacity duration-500 [background:radial-gradient(32rem_32rem_at_var(--spotlight-x,50%)_var(--spotlight-y,50%),color-mix(in_srgb,var(--color-electric-300)_14%,transparent),color-mix(in_srgb,var(--color-electric-500)_6%,transparent)_42%,transparent_72%)]"
     />
   );
 }

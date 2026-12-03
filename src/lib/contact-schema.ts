@@ -34,8 +34,19 @@ export const CONTACT_LIMITS = {
  */
 const EMAIL_PATTERN = /^[^\s@,;:<>()[\]\\"]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
-function readString(value: unknown): string {
-  return typeof value === "string" ? value.trim() : "";
+function readSingleLine(value: unknown): string {
+  if (typeof value !== "string") return "";
+  // Strip CR, LF, NUL, and ASCII control characters to prevent header/log injection.
+  return value.replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+}
+
+function readMessageBody(value: unknown): string {
+  if (typeof value !== "string") return "";
+  // Normalize CRLF and strip unsafe control bytes while keeping normal newlines.
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, "")
+    .trim();
 }
 
 export type ContactValidation =
@@ -47,7 +58,8 @@ export function validateContactField(
   field: ContactField,
   rawValue: unknown,
 ): string | undefined {
-  const value = readString(rawValue);
+  const value =
+    field === "message" ? readMessageBody(rawValue) : readSingleLine(rawValue);
 
   switch (field) {
     case "name": {
@@ -126,11 +138,11 @@ export function validateContact(input: unknown): ContactValidation {
   return {
     ok: true,
     data: {
-      name: readString(source.name),
-      email: readString(source.email),
-      subject: readString(source.subject),
-      message: readString(source.message),
-      company: readString(source.company),
+      name: readSingleLine(source.name),
+      email: readSingleLine(source.email),
+      subject: readSingleLine(source.subject),
+      message: readMessageBody(source.message),
+      company: readSingleLine(source.company),
     },
   };
 }

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/data/site";
 
-export const alt = `${siteConfig.name} — ${siteConfig.tagline}`;
+export const alt = `${siteConfig.name} (${siteConfig.alias}) | ${siteConfig.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -13,8 +13,7 @@ const roles = [
 ];
 
 /**
- * Social card. `ImageResponse` only supports flexbox and a CSS subset, so this
- * intentionally avoids grid and custom fonts to stay fast and dependency-free.
+ * Classic archival social card for Van Sokunvisal (Kalipto).
  */
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -28,32 +27,31 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           padding: 72,
           background:
-            "linear-gradient(135deg, #010101 0%, #0c0404 45%, #170808 100%)",
+            "linear-gradient(135deg, #0f0d0b 0%, #181410 55%, #231c16 100%)",
           position: "relative",
         }}
       >
-        {/* Accent light pool */}
         <div
           style={{
             position: "absolute",
-            top: -240,
+            top: -220,
             left: 320,
-            width: 760,
-            height: 620,
+            width: 720,
+            height: 580,
             borderRadius: 9999,
-            background: "rgba(230,0,0,0.32)",
+            background: "rgba(185,147,82,0.16)",
             filter: "blur(140px)",
           }}
         />
         <div
           style={{
             position: "absolute",
-            bottom: -220,
+            bottom: -200,
             right: -120,
-            width: 560,
-            height: 520,
+            width: 540,
+            height: 500,
             borderRadius: 9999,
-            background: "rgba(139,0,0,0.20)",
+            background: "rgba(130,34,44,0.22)",
             filter: "blur(140px)",
           }}
         />
@@ -67,26 +65,26 @@ export default function OpenGraphImage() {
               justifyContent: "center",
               width: 56,
               height: 56,
-              borderRadius: 18,
-              border: "2px solid rgba(255,45,45,0.5)",
-              background: "rgba(230,0,0,0.16)",
-              color: "#ff6b6b",
-              fontSize: 30,
+              borderRadius: 14,
+              border: "2px solid rgba(209,178,120,0.55)",
+              background: "rgba(130,34,44,0.28)",
+              color: "#e5cfa4",
+              fontSize: 24,
               fontWeight: 700,
             }}
           >
-            K
+            {siteConfig.monogram}
           </div>
           <div
             style={{
               display: "flex",
-              fontSize: 22,
-              letterSpacing: "0.24em",
+              fontSize: 20,
+              letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "#98a4b8",
+              color: "#bfb6a6",
             }}
           >
-            {siteConfig.location}
+            {siteConfig.alias} · {siteConfig.location}
           </div>
         </div>
 
@@ -95,11 +93,11 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 168,
-              lineHeight: 1,
+              fontSize: 96,
+              lineHeight: 1.02,
               fontWeight: 700,
-              letterSpacing: "-0.055em",
-              color: "#f5f8fc",
+              letterSpacing: "-0.03em",
+              color: "#f5f0e6",
             }}
           >
             {siteConfig.name}
@@ -107,15 +105,15 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              marginTop: 26,
-              maxWidth: 900,
-              fontSize: 27,
+              marginTop: 22,
+              maxWidth: 920,
+              fontSize: 26,
               lineHeight: 1.45,
-              color: "#98a4b8",
+              color: "#bfb6a6",
             }}
           >
-            Building intelligent software, security automation and AI systems
-            that bridge healthcare and modern technology.
+            Cybersecurity, UX/UI design, automation &amp; clinical engineering,
+            from Van Sokunvisal (Kalipto) in Cambodia.
           </div>
         </div>
 
@@ -126,12 +124,12 @@ export default function OpenGraphImage() {
               key={role}
               style={{
                 display: "flex",
-                padding: "12px 22px",
+                padding: "10px 20px",
                 borderRadius: 9999,
-                border: "1px solid rgba(255,255,255,0.14)",
-                background: "rgba(255,255,255,0.04)",
-                fontSize: 22,
-                color: "#ffd6d6",
+                border: "1px solid rgba(209,178,120,0.28)",
+                background: "rgba(245,240,230,0.04)",
+                fontSize: 20,
+                color: "#e5cfa4",
               }}
             >
               {role}

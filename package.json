@@ -1,10 +1,10 @@
 {
   "name": "kalipto-bio",
   "version": "1.0.0",
-  "description": "Personal portfolio for Kalipto — cybersecurity, AI, automation and clinical engineering. Built with Next.js, TypeScript, Tailwind CSS and Framer Motion.",
+  "description": "Personal site and bio for Van Sokunvisal (Kalipto) covering cybersecurity, UX/UI design, AI, automation, and clinical engineering.",
   "license": "MIT",
   "author": "Kalipto",
-  "homepage": "https://www.kaliptosal.dev",
+  "homepage": "https://kaliptosal.com",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kaliptozzsal-max/kalipto-bio.git"

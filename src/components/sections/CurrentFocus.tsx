@@ -1,18 +1,19 @@
+"use client";
+
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { skillIcons } from "@/components/ui/skill-icons";
 import { Tag } from "@/components/ui/Tag";
 import { focusAreas } from "@/data/focus";
-import { skillIcons } from "./Skills";
+import { focusCopy } from "@/data/translations";
 
-/**
- * What I'm actively learning and building with.
- *
- * This stands in place of a project gallery on purpose: it describes current
- * direction honestly instead of presenting work as finished or shipped.
- */
 export function CurrentFocus() {
+  const { locale } = useLocale();
+  const copy = focusCopy[locale];
+
   return (
     <section
       id="focus"
@@ -21,15 +22,15 @@ export function CurrentFocus() {
     >
       <Container size="wide">
         <SectionHeading
-          eyebrow="Current Focus"
+          eyebrow={copy.eyebrow}
           id="focus-title"
           title={
             <>
-              What I&apos;m learning and{" "}
-              <span className="text-gradient">building with</span>
+              {copy.titleBefore}{" "}
+              <span className="text-gradient">{copy.titleAccent}</span>
             </>
           }
-          subtitle="The areas I'm actively working through right now. This changes as my focus does."
+          subtitle={copy.subtitle}
         />
 
         <RevealGroup
@@ -39,6 +40,8 @@ export function CurrentFocus() {
         >
           {focusAreas.map((area) => {
             const Icon = skillIcons[area.icon];
+            const localized =
+              copy.areas[area.id as keyof typeof copy.areas] ?? area;
 
             return (
               <RevealItem
@@ -59,16 +62,16 @@ export function CurrentFocus() {
                       <Icon className="size-5" />
                     </span>
                     <h3 className="text-[1.125rem] font-semibold tracking-tight text-ink">
-                      {area.title}
+                      {localized.title}
                     </h3>
                   </div>
 
                   <p className="mt-6 flex-1 text-[0.9375rem] leading-[1.75] text-ink-muted">
-                    {area.body}
+                    {localized.body}
                   </p>
 
                   <ul
-                    aria-label={`${area.title} — technologies in use`}
+                    aria-label={`${localized.title} — technologies in use`}
                     className="mt-7 flex flex-wrap gap-1.5 border-t border-hairline pt-6"
                   >
                     {area.tools.map((tool) => (

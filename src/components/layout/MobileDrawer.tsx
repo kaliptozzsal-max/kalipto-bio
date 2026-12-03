@@ -3,9 +3,12 @@
 import { AnimatePresence, m } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { ArrowRightIcon, MailIcon } from "@/components/ui/Icon";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { SocialIcon } from "@/components/ui/SocialIcon";
-import { contactChannels, siteConfig } from "@/data/site";
+import { contactChannels } from "@/data/site";
+import { heroCopy, navLabels } from "@/data/translations";
 import type { NavLink } from "@/lib/navigation";
 import { easeOut } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -45,6 +48,9 @@ export function MobileDrawer({
   returnFocusTo: React.RefObject<HTMLButtonElement | null>;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
+  const { locale } = useLocale();
+  const labels = navLabels[locale];
+  const locationText = heroCopy[locale].dossier[3].value;
 
   // Escape to close, Tab trapped inside the panel.
   useEffect(() => {
@@ -137,6 +143,13 @@ export function MobileDrawer({
           {/* Clears the fixed header so the first row is never underneath it. */}
           <div className="h-[4.75rem] shrink-0" />
 
+          <div className="flex items-center justify-between px-4 pb-4">
+            <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-ink-faint uppercase">
+              Language
+            </span>
+            <LanguageSwitcher />
+          </div>
+
           <nav aria-label="Mobile" className="flex-1 px-4 pb-8">
             <m.ul
               className="flex flex-col gap-1.5"
@@ -169,7 +182,7 @@ export function MobileDrawer({
                         {String(links.indexOf(link) + 1).padStart(2, "0")}
                       </span>
                       <span className="text-[1.375rem] font-semibold tracking-tight">
-                        {link.label}
+                        {labels[link.label] ?? link.label}
                       </span>
                     </span>
                     <ArrowRightIcon
@@ -232,9 +245,9 @@ export function MobileDrawer({
                 ease: easeOut,
                 delay: 0.05 + links.length * 0.045,
               }}
-              className="mt-6 flex min-h-[3.25rem] items-center justify-center gap-2 rounded-2xl bg-gradient-to-br from-electric-600 to-electric-700 px-5 text-[0.9375rem] font-medium text-white shadow-[0_12px_32px_-14px_rgba(201,31,54,0.9)] active:from-electric-700 active:to-electric-700"
+              className="mt-6 flex min-h-[3.25rem] items-center justify-center gap-2 rounded-2xl border border-electric-400/45 bg-gradient-to-br from-electric-600 to-electric-700 px-5 text-[0.9375rem] font-medium text-white shadow-[0_12px_32px_-14px_var(--color-electric-500)] active:from-electric-700 active:to-electric-700"
             >
-              Get in touch
+              {labels.cta}
               <ArrowRightIcon aria-hidden="true" className="size-4" />
             </m.a>
 
@@ -247,7 +260,7 @@ export function MobileDrawer({
                 className="mt-8 border-t border-hairline pt-6"
               >
                 <h2 className="font-mono text-[0.6875rem] tracking-[0.16em] text-ink-faint uppercase">
-                  Elsewhere
+                  {labels.elsewhere}
                 </h2>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {contactChannels.map((channel) => (
@@ -268,7 +281,7 @@ export function MobileDrawer({
 
                 <p className="mt-5 flex items-center gap-2 text-[0.8125rem] text-ink-faint">
                   <MailIcon aria-hidden="true" className="size-4 shrink-0" />
-                  {siteConfig.location}
+                  {locationText}
                 </p>
               </m.div>
             ) : null}

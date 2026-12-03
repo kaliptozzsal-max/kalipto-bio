@@ -22,31 +22,41 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+const MAX_INPUT_CHARS = 100_000;
+
 /**
- * Only http(s), mailto and relative links are allowed. Anything else —
- * javascript:, data:, vbscript: and similar — is neutralised to "#" so a
- * crafted link cannot execute script when clicked.
+ * Allows only https/http, mailto, or relative URLs. Strips control characters
+ * and whitespace first to prevent scheme obfuscation (e.g., `java\tscript:`).
  */
 function safeUrl(raw: string): string {
-  const url = raw.trim();
-  if (/^(https?:|mailto:)/i.test(url)) return url;
-  if (/^(\/|\.\/|\.\.\/|#)/.test(url)) return url;
+  const cleaned = raw.replace(/[\u0000-\u0020]+/g, "").trim();
+  if (/^(https?:|mailto:)/i.test(cleaned)) return cleaned;
+  if (/^(\/|\.\/|\.\.\/|#)/.test(cleaned)) return cleaned;
   return "#";
 }
 
 function markdownToHtml(md: string): string {
-  // Escape the entire input first. Every tag emitted below is produced by this
-  // function from trusted templates, so user text can never inject markup.
-  let html = escapeHtml(md);
+  const source = md.slice(0, MAX_INPUT_CHARS);
+  let html = escapeHtml(source);
 
-  // Code blocks (``` ... ```) — content is already escaped above.
-  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang: string, code: string) => {
-    const safeLang = /^[a-z0-9]+$/i.test(lang) ? lang : "text";
-    return `<pre><code class="language-${safeLang}">${code}</code></pre>`;
-  });
+  const codeTokens: string[] = [];
+  const hold = (snippet: string) => {
+    const token = `@@CODE_TOKEN_${codeTokens.length}@@`;
+    codeTokens.push(snippet);
+    return token;
+  };
 
-  // Inline code
-  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  // Isolate fenced code blocks and inline code before applying inline formatting.
+  html = html.replace(
+    /```(\w*)\n([\s\S]*?)```/g,
+    (_, lang: string, code: string) => {
+      const safeLang = /^[a-z0-9]+$/i.test(lang) ? lang : "text";
+      return hold(`<pre><code class="language-${safeLang}">${code}</code></pre>`);
+    },
+  );
+  html = html.replace(/`([^`\n]+)`/g, (_, code: string) =>
+    hold(`<code>${code}</code>`),
+  );
 
   // Headings
   html = html.replace(/^######\s+(.+)$/gm, "<h6>$1</h6>");
@@ -64,7 +74,7 @@ function markdownToHtml(md: string): string {
   html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
 
-  // Links — the URL is validated against an allowlist of safe schemes.
+  // Links — URL is validated against an allowlist of safe schemes.
   html = html.replace(
     /\[([^\]]+)]\(([^)]+)\)/g,
     (_, text: string, url: string) =>
@@ -74,23 +84,25 @@ function markdownToHtml(md: string): string {
   // Blockquotes
   html = html.replace(/^>\s+(.+)$/gm, "<blockquote>$1</blockquote>");
 
-  // Unordered lists
+  // Lists
   html = html.replace(/^[-*]\s+(.+)$/gm, "<li>$1</li>");
   html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, "<ul>$1</ul>");
-
-  // Ordered lists
   html = html.replace(/^\d+\.\s+(.+)$/gm, "<li>$1</li>");
 
-  // Paragraphs (lines that aren't already tags)
+  // Paragraphs
   html = html
     .split("\n\n")
     .map((block) => {
       const trimmed = block.trim();
       if (!trimmed) return "";
-      if (/^<[a-z]/.test(trimmed)) return trimmed;
+      if (/^(?:<[a-z]|@@CODE_TOKEN_\d+@@)/.test(trimmed)) return trimmed;
       return `<p>${trimmed.replace(/\n/g, "<br>")}</p>`;
     })
     .join("\n");
+
+  for (let i = 0; i < codeTokens.length; i += 1) {
+    html = html.replace(`@@CODE_TOKEN_${i}@@`, () => codeTokens[i]!);
+  }
 
   return html;
 }

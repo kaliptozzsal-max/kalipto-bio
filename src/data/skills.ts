@@ -1,4 +1,10 @@
-export type SkillIcon = "shield" | "brain" | "code" | "cloud" | "pulse";
+export type SkillIcon =
+  | "shield"
+  | "brain"
+  | "code"
+  | "cloud"
+  | "pulse"
+  | "layout";
 
 export type SkillCategory = {
   title: string;
@@ -9,10 +15,10 @@ export type SkillCategory = {
 };
 
 /**
- * Technologies grouped by area.
+ * Technologies and disciplines grouped by area.
  *
  * Deliberately unranked: no percentages, no proficiency bars, no ordering that
- * implies a skill level. These are the areas and tools worked with, nothing more.
+ * implies a skill level.
  */
 export const skillCategories: readonly SkillCategory[] = [
   {
@@ -22,10 +28,24 @@ export const skillCategories: readonly SkillCategory[] = [
     items: [
       "Web Security",
       "API Security",
-      "Bug Bounty Research",
+      "Bug Bounty Setbacks & Lessons",
       "Vulnerability Assessment",
       "Penetration Testing",
       "Security Automation",
+      "Root-Cause Analysis",
+    ],
+  },
+  {
+    title: "UX / UI Design",
+    icon: "layout",
+    accent: "from-electric-300/18 via-electric-400/8 to-transparent",
+    items: [
+      "Interface Architecture",
+      "Design Systems",
+      "Responsive Web Design",
+      "Interactive Prototyping",
+      "Accessibility (WCAG)",
+      "Editorial Typography",
     ],
   },
   {
@@ -35,6 +55,7 @@ export const skillCategories: readonly SkillCategory[] = [
     items: [
       "OpenAI API",
       "Local LLMs",
+      "AI Prompt & Safety Testing",
       "AI Agents",
       "Prompt Engineering",
       "Retrieval-Augmented Generation (RAG)",

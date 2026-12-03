@@ -4,29 +4,62 @@ import { useCallback, useMemo, useState } from "react";
 import { ToolLayout } from "@/components/tools/ToolLayout";
 import { useToolKeyboard } from "@/components/tools/useToolKeyboard";
 
+const MAX_PATTERN_CHARS = 400;
+const MAX_TEST_CHARS = 20_000;
+const MAX_MATCHES = 500;
+const ALLOWED_FLAGS = new Set(["d", "g", "i", "m", "s", "u", "v", "y"]);
+
 export function RegexTool() {
   const [pattern, setPattern] = useState("");
   const [flags, setFlags] = useState("g");
   const [testStr, setTestStr] = useState("");
 
-  const { matches, error } = useMemo(() => {
-    if (!pattern || !testStr) return { matches: [], error: null };
+  const { matches, error, truncated } = useMemo(() => {
+    if (!pattern || !testStr) {
+      return { matches: [], error: null, truncated: false };
+    }
+    if (pattern.length > MAX_PATTERN_CHARS) {
+      return {
+        matches: [],
+        error: `Pattern exceeds ${MAX_PATTERN_CHARS} characters.`,
+        truncated: false,
+      };
+    }
+    if (testStr.length > MAX_TEST_CHARS) {
+      return {
+        matches: [],
+        error: `Test input exceeds ${MAX_TEST_CHARS.toLocaleString()} characters.`,
+        truncated: false,
+      };
+    }
+
+    const cleanFlags = [...new Set([...flags].filter((ch) => ALLOWED_FLAGS.has(ch)))].join("");
     try {
-      const re = new RegExp(pattern, flags);
+      const re = new RegExp(pattern, cleanFlags);
       const results: { index: number; text: string; groups: string[] }[] = [];
       let m: RegExpExecArray | null;
-      if (flags.includes("g")) {
+      let hitCap = false;
+
+      if (cleanFlags.includes("g") || cleanFlags.includes("y")) {
         while ((m = re.exec(testStr)) !== null) {
           results.push({ index: m.index, text: m[0], groups: m.slice(1) });
-          if (m[0].length === 0) re.lastIndex++;
+          if (results.length >= MAX_MATCHES) {
+            hitCap = true;
+            break;
+          }
+          if (m[0].length === 0) re.lastIndex += 1;
         }
       } else {
         m = re.exec(testStr);
         if (m) results.push({ index: m.index, text: m[0], groups: m.slice(1) });
       }
-      return { matches: results, error: null };
+      return { matches: results, error: null, truncated: hitCap };
     } catch (e) {
-      return { matches: [], error: e instanceof Error ? e.message : "Invalid regex" };
+      return {
+        matches: [],
+        error: e instanceof Error ? e.message : "Invalid regex",
+        truncated: false,
+      };
     }
   }, [pattern, flags, testStr]);
 
@@ -94,6 +127,7 @@ export function RegexTool() {
           <div>
             <span className="text-[0.75rem] font-medium tracking-wide text-ink-faint uppercase">
               {matches.length} match{matches.length !== 1 ? "es" : ""}
+              {truncated ? ` (showing first ${MAX_MATCHES})` : ""}
             </span>
             <ul className="mt-2 flex flex-col gap-1.5" aria-label="Regex matches">
               {matches.map((m, i) => (

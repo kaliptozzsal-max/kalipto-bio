@@ -1,10 +1,19 @@
+"use client";
+
+import { m } from "framer-motion";
 import type { CSSProperties } from "react";
+import { useLocale } from "@/components/i18n/LocaleProvider";
 import { RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { techStack } from "@/data/techStack";
+import { stackCopy } from "@/data/translations";
+import { gentleSpring } from "@/lib/motion";
 
 export function TechStack() {
+  const { locale } = useLocale();
+  const copy = stackCopy[locale];
+
   return (
     <section
       id="stack"
@@ -13,14 +22,15 @@ export function TechStack() {
     >
       <Container size="wide">
         <SectionHeading
-          eyebrow="Tech Stack"
+          eyebrow={copy.eyebrow}
           id="stack-title"
           title={
             <>
-              Tools chosen for <span className="text-gradient">real work</span>
+              {copy.titleBefore}{" "}
+              <span className="text-gradient">{copy.titleAccent}</span>
             </>
           }
-          subtitle="A focused, dependable stack for building secure and useful products."
+          subtitle={copy.subtitle}
         />
 
         <RevealGroup
@@ -30,22 +40,25 @@ export function TechStack() {
         >
           {techStack.map((tech) => (
             <RevealItem key={tech.name} as="li" variant="scaleIn">
-              <div
+              <m.div
+                whileHover={{ y: -6, scale: 1.03 }}
+                whileTap={{ scale: 0.98 }}
+                transition={gentleSpring}
                 style={{ "--brand": tech.color } as CSSProperties}
-                className="group relative flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-hairline bg-void-900/65 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-lg transition-[border-color,transform,background-color] duration-300 ease-out hover:-translate-y-1 hover:border-hairline-strong hover:bg-void-850/80"
+                className="group relative flex aspect-square flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border border-hairline bg-void-900/75 shadow-[inset_0_1px_0_rgba(245,235,215,0.06)] backdrop-blur-lg transition-[border-color,background-color] duration-300 ease-out hover:border-electric-300/40 hover:bg-void-850/90"
               >
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-4 -bottom-12 h-24 bg-[var(--brand)] opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-20"
+                  className="pointer-events-none absolute inset-x-4 -bottom-12 h-24 bg-[var(--brand)] opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-25"
                 />
                 <tech.Icon
                   aria-hidden="true"
-                  className="size-7 text-ink-muted transition-[color,transform] duration-300 ease-out group-hover:scale-105 group-hover:text-[var(--brand)] sm:size-8"
+                  className="size-7 text-ink-muted transition-[color,transform] duration-300 ease-out group-hover:scale-110 group-hover:text-[var(--brand)] sm:size-8"
                 />
                 <span className="px-1 text-center text-xs leading-tight font-medium text-ink-faint transition-colors duration-300 group-hover:text-ink sm:px-1.5">
                   {tech.name}
                 </span>
-              </div>
+              </m.div>
             </RevealItem>
           ))}
         </RevealGroup>

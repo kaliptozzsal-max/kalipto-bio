@@ -8,17 +8,22 @@
  */
 
 export const siteConfig = {
-  name: "Kalipto",
+  name: "Van Sokunvisal",
+  /** Public engineering & security handle. */
+  alias: "Kalipto",
+  /** Two-letter seal used in the navigation monogram and icons. */
+  monogram: "VS",
   /** Shown under the name in the hero. */
   roles: [
     "Cybersecurity Researcher",
+    "UX / UI Designer",
     "AI Developer",
     "Automation Engineer",
     "Clinical Engineering",
   ],
-  tagline: "Cybersecurity, AI, Automation & Clinical Engineering",
+  tagline: "Cybersecurity, UX/UI Design, AI, Automation & Clinical Engineering",
   description:
-    "I build intelligent software, automate complex workflows, research cybersecurity, and develop AI-powered solutions that bridge healthcare and modern technology.",
+    "Personal bio and archive of Van Sokunvisal (Kalipto), focused on cybersecurity, UX/UI design, AI development, automation, and clinical engineering in Cambodia.",
   location: "Cambodia",
   locale: "en_US",
   email: "kaliptozzsal@gmail.com",
@@ -36,19 +41,13 @@ export const siteConfig = {
   /**
    * Canonical origin — the exact host that serves the site.
    *
-   * `www` is included deliberately: the apex `kaliptosal.dev` issues a 308
-   * redirect to `www.kaliptosal.dev`, so the apex is not where pages actually
-   * live. Every canonical tag, Open Graph URL, sitemap entry and RSS link is
-   * built from this value, and pointing them at a redirect wastes crawl budget
-   * and splits signals between two hosts.
-   *
-   * The default is correct for production, so no environment variable is needed.
-   * NEXT_PUBLIC_SITE_URL can still override it for preview deployments.
+   * NEXT_PUBLIC_SITE_URL can override this for preview or custom deployments.
    */
   url:
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-    "https://www.kaliptosal.dev",
+    "https://kaliptosal.com",
   keywords: [
+    "Van Sokunvisal",
     "Kalipto",
     "cybersecurity",
     "AI developer",
@@ -130,11 +129,14 @@ export const profileUrls = contactChannels
   .map((channel) => channel.href);
 
 export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Focus", href: "#focus" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "About", href: "#about", kind: "anchor" },
+  { label: "Archive", href: "#memories", kind: "anchor" },
+  { label: "Patrons", href: "#sponsors", kind: "anchor" },
+  { label: "Skills", href: "#skills", kind: "anchor" },
+  { label: "Practice", href: "#focus", kind: "anchor" },
+  { label: "Methodology", href: "#methodology", kind: "anchor" },
+  { label: "Stack", href: "#stack", kind: "anchor" },
+  { label: "Contact", href: "#contact", kind: "anchor" },
 ] as const;
 
 /** Self-described qualities used in the About section. */

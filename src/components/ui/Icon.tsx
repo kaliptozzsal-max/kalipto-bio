@@ -196,3 +196,11 @@ export const TerminalIcon = (props: IconProps) => (
     <path d="M12.5 15.2h4.5" />
   </Base>
 );
+
+export const LayoutIcon = (props: IconProps) => (
+  <Base {...props}>
+    <rect x="3" y="4" width="18" height="16" rx="2.2" />
+    <path d="M3 9.5h18" />
+    <path d="M9.5 9.5V20" />
+  </Base>
+);

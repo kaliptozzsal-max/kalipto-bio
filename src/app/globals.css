@@ -769,42 +769,158 @@
    genuinely technical metadata through `font-mono`.
    ========================================================================== */
 :root {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino,
+    Georgia, "Times New Roman", serif;
   --font-sans: "Inter", "Inter Fallback", Arial, sans-serif;
-  --font-display: "Inter", "Inter Fallback", Arial, sans-serif;
+  --font-display: var(--font-serif);
 
-  --color-void-950: #070607;
-  --color-void-900: #0d0b0c;
-  --color-void-850: #121012;
-  --color-void-800: #181416;
-  --color-void-700: #241d20;
-  --color-void-600: #34272c;
-  --color-void-500: #48343a;
+  --color-void-950: #0f0d0b;
+  --color-void-900: #161310;
+  --color-void-850: #1c1814;
+  --color-void-800: #231e19;
+  --color-void-700: #2f2822;
+  --color-void-600: #40362e;
+  --color-void-500: #54473d;
 
-  --color-electric-50: #fff1f2;
-  --color-electric-100: #ffe0e3;
-  --color-electric-200: #ffb8c0;
-  --color-electric-300: #ff7b88;
-  --color-electric-400: #f94f61;
-  --color-electric-500: #e52d43;
-  --color-electric-600: #c91f36;
-  --color-electric-700: #a3182c;
-  --color-electric-800: #761321;
-  --color-electric-900: #490c15;
-  --color-cyber-cyan: #ff6c79;
-  --color-cyber-violet: #8d2435;
+  --color-electric-50: #fbf6ec;
+  --color-electric-100: #f3e6cc;
+  --color-electric-200: #e5cfa4;
+  --color-electric-300: #d1b278;
+  --color-electric-400: #b99352;
+  --color-electric-500: #9a2b36;
+  --color-electric-600: #82222c;
+  --color-electric-700: #671a22;
+  --color-electric-800: #4c1319;
+  --color-electric-900: #310c10;
+  --color-cyber-cyan: #d1b278;
+  --color-cyber-violet: #7c242d;
 
-  --color-ink: #faf8f9;
-  --color-ink-muted: #b8b1b5;
-  --color-ink-faint: #91888d;
-  --color-hairline: rgb(255 255 255 / 0.09);
-  --color-hairline-strong: rgb(255 255 255 / 0.16);
+  --color-ink: #f5f0e6;
+  --color-ink-muted: #bfb6a6;
+  --color-ink-faint: #968d7d;
+  --color-hairline: rgb(235 224 204 / 0.11);
+  --color-hairline-strong: rgb(235 224 204 / 0.2);
+}
+
+html[data-heritage-style="oxford"] {
+  --color-void-950: #080d17;
+  --color-void-900: #0e1524;
+  --color-void-850: #131c2e;
+  --color-void-800: #19243a;
+  --color-void-700: #22314d;
+  --color-void-600: #2f4366;
+  --color-void-500: #3d5680;
+
+  --color-electric-50: #f0f5fc;
+  --color-electric-100: #dce7f7;
+  --color-electric-200: #bdd1ee;
+  --color-electric-300: #9cb8e0;
+  --color-electric-400: #7c9ecc;
+  --color-electric-500: #325996;
+  --color-electric-600: #26477d;
+  --color-electric-700: #1c3661;
+  --color-electric-800: #142747;
+  --color-electric-900: #0d1a30;
+  --color-cyber-cyan: #9cb8e0;
+  --color-cyber-violet: #2d4c80;
+
+  --color-ink: #eef2f8;
+  --color-ink-muted: #adb8c9;
+  --color-ink-faint: #8492a8;
+  --color-hairline: rgb(210 226 248 / 0.11);
+  --color-hairline-strong: rgb(210 226 248 / 0.21);
+}
+
+html[data-heritage-style="oxford"] .text-gradient {
+  background-image: linear-gradient(
+    110deg,
+    #f5f8fc 0%,
+    #dce7f7 56%,
+    #9cb8e0 100%
+  );
+}
+
+html[data-heritage-style="oxford"] .bg-mesh {
+  background-image:
+    radial-gradient(
+      52rem 38rem at 10% 0%,
+      rgb(124 158 204 / 0.12) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      44rem 34rem at 94% 18%,
+      rgb(38 71 125 / 0.2) 0%,
+      transparent 66%
+    ),
+    radial-gradient(
+      38rem 30rem at 52% 94%,
+      rgb(156 184 224 / 0.08) 0%,
+      transparent 68%
+    );
+}
+
+html[data-heritage-style="crimson"] {
+  --color-void-950: #0c0809;
+  --color-void-900: #140d0f;
+  --color-void-850: #1b1114;
+  --color-void-800: #231619;
+  --color-void-700: #321f23;
+  --color-void-600: #452a30;
+  --color-void-500: #59363e;
+
+  --color-electric-50: #fff2f3;
+  --color-electric-100: #f9dce0;
+  --color-electric-200: #f0b8c0;
+  --color-electric-300: #e08b97;
+  --color-electric-400: #cc6473;
+  --color-electric-500: #a82839;
+  --color-electric-600: #8c1e2d;
+  --color-electric-700: #6e1622;
+  --color-electric-800: #511019;
+  --color-electric-900: #360a10;
+  --color-cyber-cyan: #e08b97;
+  --color-cyber-violet: #731d29;
+
+  --color-ink: #faf2f3;
+  --color-ink-muted: #c2b2b5;
+  --color-ink-faint: #98868a;
+  --color-hairline: rgb(248 214 220 / 0.11);
+  --color-hairline-strong: rgb(248 214 220 / 0.21);
+}
+
+html[data-heritage-style="crimson"] .text-gradient {
+  background-image: linear-gradient(
+    110deg,
+    #fff7f8 0%,
+    #f0b8c0 56%,
+    #cc6473 100%
+  );
+}
+
+html[data-heritage-style="crimson"] .bg-mesh {
+  background-image:
+    radial-gradient(
+      52rem 38rem at 10% 0%,
+      rgb(204 100 115 / 0.12) 0%,
+      transparent 64%
+    ),
+    radial-gradient(
+      44rem 34rem at 94% 18%,
+      rgb(140 30 45 / 0.22) 0%,
+      transparent 66%
+    ),
+    radial-gradient(
+      38rem 30rem at 52% 94%,
+      rgb(224 139 151 / 0.08) 0%,
+      transparent 68%
+    );
 }
 
 body {
-  letter-spacing: -0.006em;
+  letter-spacing: -0.004em;
 }
 
-/* Remove the CRT scanline treatment; the restrained mesh carries the theme. */
+/* Retire CRT scanline treatment for a quiet archival surface. */
 body::before {
   display: none;
 }
@@ -814,39 +930,63 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  letter-spacing: -0.035em;
+  letter-spacing: -0.018em;
 }
 
 h1 {
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
+}
+
+/* Native Khmer script support: disable negative tracking so subscripts stack cleanly. */
+html[lang="km"] {
+  --font-sans: "Noto Sans Khmer", "Khmer OS Battambang", "Khmer OS System",
+    "Leelawadee UI", "Khmer UI", "Inter", "Inter Fallback", Arial, sans-serif;
+  --font-display: "Khmer OS Muol Light", "Noto Serif Khmer", "Khmer OS Battambang",
+    "Noto Sans Khmer", "Leelawadee UI", Georgia, serif;
+}
+
+html[lang="km"] body,
+html[lang="km"] h1,
+html[lang="km"] h2,
+html[lang="km"] h3,
+html[lang="km"] h4,
+html[lang="km"] p,
+html[lang="km"] span,
+html[lang="km"] a,
+html[lang="km"] button {
+  letter-spacing: 0 !important;
+}
+
+html[lang="km"] body {
+  line-height: 1.75;
 }
 
 .glass {
-  background-color: rgb(17 14 16 / 0.72);
-  border-color: rgb(255 255 255 / 0.09);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  background-color: rgb(24 20 16 / 0.84);
+  border-color: rgb(235 224 204 / 0.11);
+  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
 }
 
 .glass-strong {
-  background-color: rgb(12 10 11 / 0.9);
-  border-color: rgb(255 255 255 / 0.12);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  background-color: rgb(18 15 12 / 0.94);
+  border-color: rgb(235 224 204 / 0.16);
+  backdrop-filter: blur(18px) saturate(120%);
+  -webkit-backdrop-filter: blur(18px) saturate(120%);
 }
 
 .lit-edge {
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.07),
-    0 18px 50px -36px rgb(0 0 0 / 0.9);
+    inset 0 1px 0 rgb(245 235 215 / 0.07),
+    0 18px 46px -34px rgb(0 0 0 / 0.88);
 }
 
 .text-gradient {
   background-image: linear-gradient(
-    105deg,
-    #ffffff 0%,
-    #ffe0e3 46%,
-    var(--color-electric-400) 100%
+    110deg,
+    #f7f2e8 0%,
+    #e5cfa4 58%,
+    #c9a66b 100%
   );
   background-clip: text;
   -webkit-background-clip: text;
@@ -855,46 +995,46 @@ h1 {
 }
 
 .text-gradient-muted {
-  background-image: linear-gradient(180deg, #ffffff 0%, #b8b1b5 100%);
+  background-image: linear-gradient(180deg, #f5f0e6 0%, #bfb6a6 100%);
 }
 
 .bg-mesh {
   background-color: var(--color-void-950);
   background-image:
     radial-gradient(
-      48rem 38rem at 8% 0%,
-      rgb(201 31 54 / 0.16) 0%,
+      52rem 38rem at 10% 0%,
+      rgb(185 147 82 / 0.09) 0%,
       transparent 64%
     ),
     radial-gradient(
-      42rem 34rem at 96% 20%,
-      rgb(118 19 33 / 0.14) 0%,
+      44rem 34rem at 94% 18%,
+      rgb(130 34 44 / 0.14) 0%,
       transparent 66%
     ),
     radial-gradient(
-      36rem 30rem at 54% 92%,
-      rgb(229 45 67 / 0.07) 0%,
+      38rem 30rem at 52% 94%,
+      rgb(185 147 82 / 0.06) 0%,
       transparent 68%
     );
 }
 
 .bg-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+    linear-gradient(to right, rgb(235 224 204 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(235 224 204 / 0.03) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
 .glow-electric {
   box-shadow:
-    0 0 0 1px rgb(229 45 67 / 0.3),
-    0 18px 45px -22px rgb(201 31 54 / 0.55);
+    0 0 0 1px rgb(209 178 120 / 0.28),
+    0 16px 40px -22px rgb(0 0 0 / 0.75);
 }
 
 .glow-electric-lg {
   box-shadow:
-    0 0 0 1px rgb(229 45 67 / 0.34),
-    0 28px 75px -30px rgb(201 31 54 / 0.58);
+    0 0 0 1px rgb(209 178 120 / 0.34),
+    0 24px 64px -28px rgb(0 0 0 / 0.82);
 }
 
 /* Keep the existing clean print contract after the unlayered overrides above. */
@@ -909,55 +1049,11 @@ h1 {
   }
 }
 
-/* ==========================================================================
-   Dark-web HUD layer
-   ========================================================================== */
-:root {
-  --color-void-950: #030203;
-  --color-void-900: #080506;
-  --color-void-850: #0d080a;
-  --color-void-800: #140b0e;
-  --color-void-700: #211116;
-}
-
-.bg-mesh {
-  background-color: var(--color-void-950);
-  background-image:
-    radial-gradient(
-      52rem 40rem at 7% -4%,
-      rgb(201 31 54 / 0.2) 0%,
-      transparent 64%
-    ),
-    radial-gradient(
-      46rem 36rem at 101% 18%,
-      rgb(118 19 33 / 0.18) 0%,
-      transparent 67%
-    ),
-    radial-gradient(
-      40rem 32rem at 54% 96%,
-      rgb(229 45 67 / 0.09) 0%,
-      transparent 70%
-    );
-}
-
-.darkweb-scanlines {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    rgb(255 70 88 / 0.026) 0,
-    rgb(255 70 88 / 0.026) 1px,
-    transparent 1px,
-    transparent 4px
-  );
-  mix-blend-mode: screen;
-}
-
-.darkweb-sweep {
-  animation: darkweb-sweep 10s linear infinite;
-}
-
+/* Quiet classic archival accents */
+.darkweb-scanlines,
+.darkweb-sweep,
 .darkweb-data-column {
-  text-shadow: 0 0 10px rgb(229 45 67 / 0.42);
-  animation: darkweb-data-drift 18s linear infinite;
+  display: none;
 }
 
 .camera-scan {
@@ -1030,28 +1126,24 @@ h1 {
 }
 
 /* ==========================================================================
-   Maximum dark-web interface layer
+   Classic Archival Card & Heading Rules
    ========================================================================== */
 .cyber-heading {
   position: relative;
-  text-shadow:
-    0 0 24px rgb(229 45 67 / 0.08),
-    0 1px 0 rgb(255 255 255 / 0.04);
 }
 
 .cyber-heading::after {
   content: "";
   display: block;
-  width: min(8rem, 42%);
+  width: min(6.5rem, 36%);
   height: 1px;
-  margin-top: 0.32em;
+  margin-top: 0.36em;
   background: linear-gradient(
     90deg,
-    var(--color-electric-400),
-    rgb(229 45 67 / 0.14),
+    var(--color-electric-300),
+    rgb(209 178 120 / 0.22),
     transparent
   );
-  box-shadow: 0 0 12px rgb(229 45 67 / 0.28);
 }
 
 .text-center .cyber-heading::after {
@@ -1060,7 +1152,7 @@ h1 {
   background: linear-gradient(
     90deg,
     transparent,
-    var(--color-electric-400),
+    var(--color-electric-300),
     transparent
   );
 }
@@ -1072,28 +1164,7 @@ h1 {
 
 .cyber-glitch::before,
 .cyber-glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.cyber-glitch::before {
-  z-index: -1;
-  color: var(--color-electric-300);
-  -webkit-text-fill-color: var(--color-electric-300);
-  text-shadow: -2px 0 var(--color-electric-500);
-  animation: cyber-glitch-a 8s steps(1, end) infinite;
-}
-
-.cyber-glitch::after {
-  z-index: 1;
-  color: #fff;
-  -webkit-text-fill-color: #fff;
-  mix-blend-mode: screen;
-  text-shadow: 2px 0 var(--color-electric-700);
-  animation: cyber-glitch-b 8s steps(1, end) 80ms infinite;
+  display: none;
 }
 
 .cyber-card::before {
@@ -1101,50 +1172,19 @@ h1 {
   position: absolute;
   inset: 0;
   z-index: 20;
-  border: 1px solid rgb(229 45 67 / 0.08);
+  border: 1px solid rgb(209 178 120 / 0.08);
   border-radius: inherit;
-  box-shadow:
-    inset 0 0 28px rgb(229 45 67 / 0.018),
-    inset 0 1px 0 rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 1px 0 rgb(245 235 215 / 0.045);
   pointer-events: none;
-  transition:
-    border-color 300ms ease,
-    box-shadow 300ms ease;
+  transition: border-color 300ms ease;
 }
 
 .cyber-card::after {
-  content: "";
-  position: absolute;
-  z-index: 21;
-  top: 0;
-  left: 12%;
-  width: 35%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-electric-300),
-    transparent
-  );
-  box-shadow: 0 0 14px rgb(229 45 67 / 0.7);
-  opacity: 0.32;
-  pointer-events: none;
-  transform: translateX(-80%);
-  transition:
-    opacity 300ms ease,
-    transform 600ms var(--ease-out-expo);
+  display: none;
 }
 
 .cyber-card:hover::before {
-  border-color: rgb(229 45 67 / 0.24);
-  box-shadow:
-    inset 0 0 36px rgb(229 45 67 / 0.035),
-    inset 0 1px 0 rgb(255 255 255 / 0.06);
-}
-
-.cyber-card:hover::after {
-  opacity: 0.85;
-  transform: translateX(185%);
+  border-color: rgb(209 178 120 / 0.25);
 }
 
 main#main > section + section::before {
@@ -1157,14 +1197,12 @@ main#main > section + section::before {
   background: linear-gradient(
     90deg,
     transparent,
-    rgb(229 45 67 / 0.12) 20%,
-    rgb(249 79 97 / 0.55) 50%,
-    rgb(229 45 67 / 0.12) 80%,
+    rgb(209 178 120 / 0.14) 20%,
+    rgb(209 178 120 / 0.36) 50%,
+    rgb(209 178 120 / 0.14) 80%,
     transparent
   );
-  box-shadow: 0 0 18px rgb(201 31 54 / 0.16);
   transform: translateX(-50%);
-  animation: cyber-divider-pulse 5s ease-in-out infinite;
 }
 
 .terminal-typewriter {

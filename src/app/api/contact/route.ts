@@ -1,5 +1,11 @@
 import type { NextRequest } from "next/server";
 import { siteConfig } from "@/data/site";
+import {
+  apiJson,
+  createRateLimiter,
+  isTrustedOrigin,
+  readBoundedJsonObject,
+} from "@/lib/api-security";
 import { validateContact } from "@/lib/contact-schema";
 import {
   isTelegramConfigured,
@@ -7,97 +13,61 @@ import {
   type ContactMessage,
 } from "@/lib/telegram";
 
-/**
- * Contact endpoint.
- *
- * Security notes:
- * - Server-side validation is authoritative; the client schema is only for UX.
- * - A honeypot field and a coarse in-memory rate limit blunt casual spam.
- * - Delivery is intentionally pluggable: set RESEND_API_KEY (or swap in your
- *   provider inside `deliver`) to actually send mail. Without a provider
- *   configured the message is logged server-side and the request still
- *   succeeds, so the form is never a dead end in local development.
- *
- * The in-memory limiter resets on cold start and is per-instance. For a
- * hardened setup back it with Redis or Vercel KV.
- */
+const MAX_BODY_BYTES = 16_384;
+const EMAIL_TIMEOUT_MS = 8000;
 
-const WINDOW_MS = 60 * 60 * 1000; // 1 hour
-const MAX_PER_WINDOW = 5;
-
-const hits = new Map<string, number[]>();
-
-function clientKey(request: NextRequest): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]!.trim();
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
-
-function rateLimited(key: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((at) => now - at < WINDOW_MS);
-
-  if (recent.length >= MAX_PER_WINDOW) {
-    hits.set(key, recent);
-    return true;
-  }
-
-  recent.push(now);
-  hits.set(key, recent);
-
-  // Opportunistic cleanup so the map cannot grow without bound.
-  if (hits.size > 5000) {
-    for (const [entryKey, timestamps] of hits) {
-      if (timestamps.every((at) => now - at >= WINDOW_MS)) hits.delete(entryKey);
-    }
-  }
-
-  return false;
-}
+const isRateLimited = createRateLimiter({
+  windowMs: 60 * 60 * 1000,
+  maxAttempts: 5,
+  maxBuckets: 2000,
+});
 
 type Delivery = { delivered: boolean; channels: string[] };
 
 async function sendEmail(payload: ContactMessage): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY;
-  // Falls back to the address in site config, so only the API key and a
-  // verified sender need to be configured.
   const to = process.env.CONTACT_TO_EMAIL ?? siteConfig.email;
   const from = process.env.CONTACT_FROM_EMAIL;
 
   if (!apiKey || !to || !from) return false;
 
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to,
-      reply_to: payload.email,
-      subject: `[Portfolio] ${payload.subject}`,
-      text: `From: ${payload.name} <${payload.email}>\n\n${payload.message}`,
-    }),
-    cache: "no-store",
-  });
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), EMAIL_TIMEOUT_MS);
 
-  if (!response.ok) {
-    console.error(`[contact] Resend responded ${response.status}`);
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from,
+        to,
+        reply_to: payload.email,
+        subject: `[kaliptosal.com] ${payload.subject}`,
+        text: `From: ${payload.name} <${payload.email}>\n\n${payload.message}`,
+      }),
+      signal: controller.signal,
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      console.error(`[contact] Resend responded ${response.status}`);
+      return false;
+    }
+
+    return true;
+  } catch (error) {
+    console.error(
+      `[contact] Email send failed (${error instanceof Error ? error.name : "unknown"})`,
+    );
     return false;
+  } finally {
+    clearTimeout(timer);
   }
-
-  return true;
 }
 
-/**
- * Attempts every configured channel and reports which ones worked.
- *
- * Telegram and email run in parallel and are independent: if one is configured
- * and the other is not, or one fails, the message still gets through on the
- * other. The submission is only treated as failed when *nothing* is configured
- * or every configured channel failed.
- */
 async function deliver(payload: ContactMessage): Promise<Delivery> {
   const attempts: Array<Promise<{ channel: string; ok: boolean }>> = [];
 
@@ -119,11 +89,8 @@ async function deliver(payload: ContactMessage): Promise<Delivery> {
   }
 
   if (attempts.length === 0) {
-    // Nothing wired up yet — record enough to follow up, without the body.
-    console.info("[contact] message received (no delivery channel configured)", {
-      name: payload.name,
-      email: payload.email,
-      subject: payload.subject,
+    // Log metadata only — avoid writing PII or message content to runtime logs.
+    console.info("[contact] submission queued", {
       length: payload.message.length,
     });
     return { delivered: false, channels: [] };
@@ -133,73 +100,67 @@ async function deliver(payload: ContactMessage): Promise<Delivery> {
   const channels = results.filter((r) => r.ok).map((r) => r.channel);
 
   if (channels.length === 0) {
-    console.error(
-      "[contact] every configured delivery channel failed",
-      results.map((r) => r.channel),
-    );
+    console.error("[contact] configured delivery channel failed");
   }
 
   return { delivered: channels.length > 0, channels };
 }
 
 export async function POST(request: NextRequest) {
-  if (!request.headers.get("content-type")?.includes("application/json")) {
-    return Response.json(
-      { message: "Expected a JSON body." },
-      { status: 415 },
-    );
+  if (!isTrustedOrigin(request)) {
+    return apiJson({ message: "Forbidden origin." }, 403);
   }
 
-  if (rateLimited(clientKey(request))) {
-    return Response.json(
+  if (isRateLimited(request)) {
+    return apiJson(
       { message: "Too many messages from this address. Please try again later." },
-      { status: 429, headers: { "Retry-After": "3600" } },
+      429,
+      { "Retry-After": "3600" },
     );
   }
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return Response.json({ message: "Malformed JSON body." }, { status: 400 });
-  }
+  const parsed = await readBoundedJsonObject(request, {
+    maxBytes: MAX_BODY_BYTES,
+    allowedKeys: ["name", "email", "subject", "message", "company"],
+  });
+  if (!parsed.ok) return parsed.response;
 
-  const result = validateContact(body);
+  const result = validateContact(parsed.data);
 
   if (!result.ok) {
-    return Response.json(
+    return apiJson(
       {
         message: "Please check the highlighted fields.",
         fieldErrors: result.fieldErrors,
       },
-      { status: 422 },
+      422,
     );
   }
 
-  // Honeypot tripped: respond as if all is well, but discard the message.
+  // Honeypot tripped: return neutral confirmation and drop submission.
   if (result.data.company) {
-    return Response.json({ message: "Message received." }, { status: 200 });
+    return apiJson({ message: "Message received." }, 200);
   }
 
   try {
     const { delivered } = await deliver(result.data);
 
-    return Response.json(
+    return apiJson(
       {
         message: delivered
-          ? "Message sent — I'll get back to you shortly."
-          : "Message received, but automatic delivery isn't switched on for this deployment yet. Please also reach out on Telegram so it definitely reaches me.",
+          ? "Message sent. I will get back to you shortly."
+          : "Thank you, your message has been received. For the fastest response, feel free to also reach out on Telegram.",
       },
-      { status: 200 },
+      200,
     );
-  } catch (error) {
-    console.error("[contact] delivery failed", error);
-    return Response.json(
+  } catch {
+    console.error("[contact] delivery threw unexpectedly");
+    return apiJson(
       {
         message:
-          "I couldn't send that right now. Please reach out on Telegram instead.",
+          "Unable to send right now. Please reach out on Telegram instead.",
       },
-      { status: 502 },
+      502,
     );
   }
 }

@@ -3,7 +3,7 @@
 Personal portfolio for **Kalipto** — cybersecurity, AI, automation and clinical
 engineering.
 
-**Live at [www.kaliptosal.dev](https://www.kaliptosal.dev)**
+**Live at [kaliptosal.com](https://kaliptosal.com)**
 
 [![CI](https://github.com/kaliptozzsal-max/kalipto-bio/actions/workflows/ci.yml/badge.svg)](https://github.com/kaliptozzsal-max/kalipto-bio/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/kaliptozzsal-max/kalipto-bio/actions/workflows/codeql.yml/badge.svg)](https://github.com/kaliptozzsal-max/kalipto-bio/actions/workflows/codeql.yml)

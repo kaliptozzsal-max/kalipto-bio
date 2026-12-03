@@ -7,6 +7,8 @@ import { ToolLayout } from "@/components/tools/ToolLayout";
 import { useToolKeyboard } from "@/components/tools/useToolKeyboard";
 import { cn } from "@/lib/utils";
 
+const MAX_JSON_CHARS = 1_000_000;
+
 export function JsonTool() {
   const [input, setInput] = useState("");
   const [output, setOutput] = useState("");
@@ -17,6 +19,11 @@ export function JsonTool() {
     if (!input.trim()) {
       setOutput("");
       setError(null);
+      return;
+    }
+    if (input.length > MAX_JSON_CHARS) {
+      setError(`Input exceeds ${MAX_JSON_CHARS.toLocaleString()} characters.`);
+      setOutput("");
       return;
     }
     try {
@@ -33,6 +40,11 @@ export function JsonTool() {
     if (!input.trim()) {
       setOutput("");
       setError(null);
+      return;
+    }
+    if (input.length > MAX_JSON_CHARS) {
+      setError(`Input exceeds ${MAX_JSON_CHARS.toLocaleString()} characters.`);
+      setOutput("");
       return;
     }
     try {
