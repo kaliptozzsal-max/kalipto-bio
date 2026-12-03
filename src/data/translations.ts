@@ -21,7 +21,7 @@ export const navLabels: Record<Locale, Record<string, string>> = {
     devTools: "Developer Tools",
     backToTop: "Back to top ↑",
     footerSummary:
-      "Personal site and archive of Van Sokunvisal (Kalipto). Cybersecurity, UX/UI design, AI, automation, and clinical engineering in Cambodia.",
+      "Personal site and archive of Van Sokunvisal (Kalipto). Cybersecurity, UX/UI design, AI, and automation in Cambodia.",
     footerLine1: "Personal Bio & Archive of Van Sokunvisal (Kalipto)",
     footerLine2: "kaliptosal.com · Cambodia",
     copyright: "© {year} Van Sokunvisal. All rights reserved.",
@@ -45,7 +45,7 @@ export const navLabels: Record<Locale, Record<string, string>> = {
     devTools: "ឧបករណ៍អ្នកអភិវឌ្ឍន៍",
     backToTop: "ត្រឡប់ទៅខាងលើ ↑",
     footerSummary:
-      "បណ្ណសារផ្ទាល់ខ្លួនរបស់ វណ្ណ សុគន្ធវិសាល (Kalipto)។ សន្តិសុខសាយប័រ ការរចនា UX/UI បញ្ញាសិប្បនិម្មិត ស្វ័យប្រវត្តិកម្ម និងវិស្វកម្មវេជ្ជសាស្ត្រនៅកម្ពុជា។",
+      "បណ្ណសារផ្ទាល់ខ្លួនរបស់ វណ្ណ សុគន្ធវិសាល (Kalipto)។ សន្តិសុខសាយប័រ ការរចនា UX/UI បញ្ញាសិប្បនិម្មិត និងស្វ័យប្រវត្តិកម្មនៅកម្ពុជា។",
     footerLine1: "ជីវប្រវត្តិ និងបណ្ណសារផ្ទាល់ខ្លួនរបស់ វណ្ណ សុគន្ធវិសាល (Kalipto)",
     footerLine2: "kaliptosal.com · កម្ពុជា",
     copyright: "© {year} វណ្ណ សុគន្ធវិសាល។ រក្សាសិទ្ធិគ្រប់យ៉ាង។",
@@ -64,9 +64,8 @@ export const heroCopy = {
       "UX / UI Designer",
       "AI Developer",
       "Automation Engineer",
-      "Clinical Engineering",
     ],
-    bio: "Cybersecurity researcher and builder working across web & API security, UX/UI architecture, applied AI, workflow automation, and clinical engineering in Cambodia.",
+    bio: "Cybersecurity researcher and builder working across web & API security, UX/UI architecture, applied AI, and workflow automation in Cambodia.",
     dossier: [
       { label: "Full Name", value: "Van Sokunvisal" },
       { label: "Public Handle", value: "Kalipto" },
@@ -92,9 +91,8 @@ export const heroCopy = {
       "អ្នករចនា UX / UI",
       "អ្នកអភិវឌ្ឍន៍ AI",
       "វិស្វករស្វ័យប្រវត្តិកម្ម",
-      "វិស្វកម្មវេជ្ជសាស្ត្រ",
     ],
-    bio: "អ្នកស្រាវជ្រាវសន្តិសុខសាយប័រ និងអ្នកបង្កើតប្រព័ន្ធ ដែលធ្វើការលើផ្នែកសុវត្ថិភាព Web & API ការរចនា UX/UI បញ្ញាសិប្បនិម្មិត ស្វ័យប្រវត្តិកម្ម និងវិស្វកម្មឧបករណ៍ពេទ្យនៅប្រទេសកម្ពុជា។",
+    bio: "អ្នកស្រាវជ្រាវសន្តិសុខសាយប័រ និងអ្នកបង្កើតប្រព័ន្ធ ដែលធ្វើការលើផ្នែកសុវត្ថិភាព Web & API ការរចនា UX/UI បញ្ញាសិប្បនិម្មិត និងស្វ័យប្រវត្តិកម្មនៅប្រទេសកម្ពុជា។",
     dossier: [
       { label: "ឈ្មោះពិត", value: "វណ្ណ សុគន្ធវិសាល" },
       { label: "ឈ្មោះហៅ", value: "Kalipto" },
@@ -120,8 +118,8 @@ export const aboutCopy = {
     p1Before: "My name is",
     p1Mid: "(known online as",
     p1After:
-      "). Based in Cambodia, I work across cybersecurity, artificial intelligence, workflow automation, and clinical engineering.",
-    p2: "I study how systems fail and how to harden them, from web and API security testing to dependable backend services, developer utilities, and practical software for healthcare technology.",
+      "). Based in Cambodia, I work across cybersecurity, artificial intelligence, and workflow automation.",
+    p2: "I study how systems fail and how to harden them, from web and API security testing to dependable backend services, developer utilities, and practical tools that simplify complex work.",
     values: [
       {
         title: "Curious",
@@ -158,8 +156,8 @@ export const aboutCopy = {
     p1Before: "ខ្ញុំបាទឈ្មោះ",
     p1Mid: "(ស្គាល់លើបណ្ដាញជា",
     p1After:
-      ")។ រស់នៅ និងធ្វើការនៅប្រទេសកម្ពុជា លើផ្នែកសន្តិសុខសាយប័រ បញ្ញាសិប្បនិម្មិត ស្វ័យប្រវត្តិកម្ម និងវិស្វកម្មវេជ្ជសាស្ត្រ។",
-    p2: "ខ្ញុំចូលចិត្តសិក្សាពីរបៀបដែលប្រព័ន្ធងាយរងគ្រោះ និងវិធីពង្រឹងសុវត្ថិភាពវាឡើងវិញ ចាប់ពីការសិក្សាសុវត្ថិភាព Web & API រហូតដល់ការអភិវឌ្ឍសេវាកម្ម Backend ឧបករណ៍សម្រាប់អ្នកសរសេរកូដ និងដំណោះស្រាយបច្ចេកវិទ្យាសម្រាប់វិស័យសុខាភិបាល។",
+      ")។ រស់នៅ និងធ្វើការនៅប្រទេសកម្ពុជា លើផ្នែកសន្តិសុខសាយប័រ បញ្ញាសិប្បនិម្មិត និងស្វ័យប្រវត្តិកម្ម។",
+    p2: "ខ្ញុំចូលចិត្តសិក្សាពីរបៀបដែលប្រព័ន្ធងាយរងគ្រោះ និងវិធីពង្រឹងសុវត្ថិភាពវាឡើងវិញ ចាប់ពីការសិក្សាសុវត្ថិភាព Web & API រហូតដល់ការអភិវឌ្ឍសេវាកម្ម Backend ឧបករណ៍សម្រាប់អ្នកសរសេរកូដ និងឧបករណ៍ជាក់ស្តែង ដែលធ្វើឱ្យការងារស្មុគស្មាញក្លាយជាសាមញ្ញ។",
     values: [
       {
         title: "ចង់ដឹងចង់យល់",
@@ -430,7 +428,6 @@ export const skillsCopy = {
       "Artificial Intelligence": "Artificial Intelligence",
       Development: "Development",
       "Cloud & DevOps": "Cloud & DevOps",
-      "Medical Engineering": "Medical Engineering",
     } as Record<string, string>,
     disciplineNotes: {
       Cybersecurity:
@@ -443,8 +440,6 @@ export const skillsCopy = {
         "End-to-end engineering in Python, TypeScript, FastAPI, Next.js, and React with strict typing and clean boundaries.",
       "Cloud & DevOps":
         "Shipping containerized workloads with Docker, Linux hardening, Nginx reverse proxies, PostgreSQL, Redis, and GitHub Actions.",
-      "Medical Engineering":
-        "Applying preventive maintenance discipline and equipment reliability habits from clinical engineering into software systems.",
     } as Record<string, string>,
   },
   km: {
@@ -465,7 +460,6 @@ export const skillsCopy = {
       "Artificial Intelligence": "បញ្ញាសិប្បនិម្មិត (AI)",
       Development: "ការអភិវឌ្ឍន៍កម្មវិធី",
       "Cloud & DevOps": "ប្រព័ន្ធ Cloud & DevOps",
-      "Medical Engineering": "វិស្វកម្មវេជ្ជសាស្ត្រ",
     } as Record<string, string>,
     disciplineNotes: {
       Cybersecurity:
@@ -478,8 +472,6 @@ export const skillsCopy = {
         "ការសរសេរកម្មវិធីពេញលេញជាមួយ Python, TypeScript, FastAPI, Next.js និង React ដោយរក្សាភាពត្រឹមត្រូវនៃ Type និងរចនាសម្ព័ន្ធស្អាត។",
       "Cloud & DevOps":
         "ដាក់ឱ្យដំណើរការជាមួយ Docker, Linux, Nginx, PostgreSQL, Redis និង GitHub Actions។",
-      "Medical Engineering":
-        "នាំយកវិន័យថែទាំបង្ការ និងសុវត្ថិភាពពីវិស្វកម្មឧបករណ៍ពេទ្យ មកអនុវត្តក្នុងប្រព័ន្ធសូហ្វវែរ។",
     } as Record<string, string>,
   },
 } as const;
@@ -520,10 +512,6 @@ export const focusCopy = {
         title: "ហេដ្ឋារចនាសម្ព័ន្ធ និងការ Deploy",
         body: "រៀនគ្រប់គ្រងអ្វីដែលខ្លួនឯងបង្កើត៖ ប្រើ Docker, រៀបចំ Nginx, Deploy លើ VPS និងយល់ពីភាពខ្លាំងរបស់ PostgreSQL និង Redis។",
       },
-      clinical: {
-        title: "វិស្វកម្មវេជ្ជសាស្ត្រ (Clinical)",
-        body: "ផ្នែកដែលទាមទារវិន័យខ្ពស់បំផុត។ ធ្វើការជាមួយការថែទាំ និងគ្រប់គ្រងឧបករណ៍ពេទ្យ ព្រមទាំងស្វែងរកវិធីប្រើប្រាស់សូហ្វវែរដើម្បីកាត់បន្ថយកំហុសដោយដៃ។",
-      },
     },
   },
 } as const;
@@ -534,7 +522,7 @@ export const methodologyCopy = {
     titleBefore: "Principles &",
     titleAccent: "working discipline",
     subtitle:
-      "How security research, interface design, and clinical reliability guide my daily work.",
+      "How security research, interface design, and honest engineering guide my daily work.",
     principleLabel: "Principle",
     dossierHeader: "Printable Profile · Van Sokunvisal (Kalipto)",
     dossierBody:
@@ -565,9 +553,9 @@ export const methodologyCopy = {
       },
       {
         code: "04",
-        title: "Clinical-Grade Discipline",
+        title: "Verified, Reproducible Work",
         summary:
-          "Habits formed around medical equipment maintenance, preventive checks, clear records, and repeatable automation guide every production release.",
+          "Preventive checks, clear records, typed APIs, and repeatable automation guide every production release — verify first, then ship.",
         evidence: ["Preventive Checks", "Typed APIs", "Reproducible Builds"],
       },
     ],
@@ -577,7 +565,7 @@ export const methodologyCopy = {
     titleBefore: "គោលការណ៍ និង",
     titleAccent: "វិន័យប្រតិបត្តិ",
     subtitle:
-      "របៀបដែលការស្រាវជ្រាវសុវត្ថិភាព ការរចនា UI និងវិន័យឧបករណ៍ពេទ្យបញ្ចូលគ្នាក្នុងការងារប្រចាំថ្ងៃ។",
+      "របៀបដែលការស្រាវជ្រាវសុវត្ថិភាព ការរចនា UI និងវិស្វកម្មស្មោះត្រង់បញ្ចូលគ្នាក្នុងការងារប្រចាំថ្ងៃ។",
     principleLabel: "គោលការណ៍",
     dossierHeader: "សំណុំឯកសារជីវប្រវត្តិ · វណ្ណ សុគន្ធវិសាល (Kalipto)",
     dossierBody:
@@ -608,9 +596,9 @@ export const methodologyCopy = {
       },
       {
         code: "04",
-        title: "វិន័យកម្រិតវិស្វកម្មវេជ្ជសាស្ត្រ",
+        title: "ការងារផ្ទៀងផ្ទាត់ និងបង្កើតឡើងវិញបាន",
         summary:
-          "ទម្លាប់ពីការថែទាំឧបករណ៍ពេទ្យ ការត្រួតពិនិត្យបង្ការ កំណត់ត្រាច្បាស់លាស់ និងស្វ័យប្រវត្តិកម្ម ត្រូវបានប្រើលើរាល់ការ Deploy ពិត។",
+          "ការត្រួតពិនិត្យបង្ការ កំណត់ត្រាច្បាស់លាស់ API មាន Type និងស្វ័យប្រវត្តិកម្មដែលធ្វើម្ដងទៀតបាន ត្រូវបានប្រើលើរាល់ការ Deploy ពិត — ផ្ទៀងផ្ទាត់ជាមុនសិន បន្ទាប់មកទើបចេញផ្សាយ។",
         evidence: ["ការត្រួតពិនិត្យបង្ការ", "API មាន Type", "Build ទៀងទាត់"],
       },
     ],
@@ -640,7 +628,7 @@ export const contactCopy = {
     titleBefore: "Get in",
     titleAccent: "touch",
     subtitle:
-      "Happy to talk about security, AI, automation or clinical technology, or just to compare notes on something you're learning.",
+      "Happy to talk about security, AI, automation, or just to compare notes on something you're learning.",
     directChannels: "Direct channels",
     locationHeading: "Location",
     locationValue: "Cambodia",
@@ -670,7 +658,7 @@ export const contactCopy = {
     titleBefore: "ទាក់ទង",
     titleAccent: "មកកាន់ខ្ញុំ",
     subtitle:
-      "រីករាយនឹងពិភាក្សាអំពីសន្តិសុខសាយប័រ AI ស្វ័យប្រវត្តិកម្ម បច្ចេកវិទ្យាវេជ្ជសាស្ត្រ ឬការចែករំលែកបទពិសោធន៍សិក្សា។",
+      "រីករាយនឹងពិភាក្សាអំពីសន្តិសុខសាយប័រ AI ស្វ័យប្រវត្តិកម្ម ឬការចែករំលែកបទពិសោធន៍សិក្សា។",
     directChannels: "បណ្ដាញទំនាក់ទំនងផ្ទាល់",
     locationHeading: "ទីតាំង",
     locationValue: "ប្រទេសកម្ពុជា",

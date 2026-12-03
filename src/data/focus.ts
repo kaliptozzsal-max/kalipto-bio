@@ -70,17 +70,4 @@ export const focusAreas: readonly FocusArea[] = [
     accent: "from-electric-500/20 via-cyber-cyan/8 to-transparent",
     tools: ["Docker", "Linux", "Nginx", "VPS Deployment", "PostgreSQL", "Redis"],
   },
-  {
-    id: "clinical",
-    title: "Clinical Engineering",
-    body: "The area where careful process matters most. Working with medical equipment, maintenance, equipment management, and biomedical systems, while looking for places where software can reduce manual errors.",
-    icon: "pulse",
-    accent: "from-emerald-400/20 via-emerald-400/8 to-transparent",
-    tools: [
-      "Clinical Engineering",
-      "Medical Device Maintenance",
-      "Equipment Management",
-      "Preventive Maintenance",
-    ],
-  },
 ] as const;

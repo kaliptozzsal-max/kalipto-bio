@@ -9,7 +9,6 @@ const roles = [
   "Cybersecurity Researcher",
   "AI Developer",
   "Automation Engineer",
-  "Clinical Engineering",
 ];
 
 /**
@@ -112,7 +111,7 @@ export default function OpenGraphImage() {
               color: "#bfb6a6",
             }}
           >
-            Cybersecurity, UX/UI design, automation &amp; clinical engineering,
+            Cybersecurity, UX/UI design, AI &amp; automation,
             from Van Sokunvisal (Kalipto) in Cambodia.
           </div>
         </div>

@@ -1,7 +1,6 @@
 # kalipto-bio
 
-Personal portfolio for **Kalipto** — cybersecurity, AI, automation and clinical
-engineering.
+Personal portfolio for **Kalipto** — cybersecurity, AI and automation.
 
 **Live at [kaliptosal.com](https://kaliptosal.com)**
 

@@ -90,16 +90,4 @@ export const skillCategories: readonly SkillCategory[] = [
       "Redis",
     ],
   },
-  {
-    title: "Medical Engineering",
-    icon: "pulse",
-    accent: "from-emerald-400/20 via-emerald-400/8 to-transparent",
-    items: [
-      "Clinical Engineering",
-      "Medical Device Maintenance",
-      "Equipment Management",
-      "Biomedical Systems",
-      "Preventive Maintenance",
-    ],
-  },
 ] as const;
