@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
+import { useCallback, useEffect, useMemo, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { TerminalIcon } from "@/components/ui/Icon";
@@ -149,7 +142,6 @@ export function CommandPalette({
   // previous query reads as index 0 without needing a reset effect.
   const [cursor, setCursor] = useState({ q: "", i: 0 });
   const active = cursor.q === query ? cursor.i : 0;
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const items = useMemo(() => buildItems(links), [links]);
 
@@ -215,10 +207,8 @@ export function CommandPalette({
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const focusTimer = window.setTimeout(() => inputRef.current?.focus(), 30);
     return () => {
       document.body.style.overflow = previous;
-      window.clearTimeout(focusTimer);
     };
   }, [open]);
 
@@ -304,7 +294,7 @@ export function CommandPalette({
                 className="size-4 shrink-0 text-electric-300"
               />
               <input
-                ref={inputRef}
+                autoFocus
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 onKeyDown={onInputKeyDown}
