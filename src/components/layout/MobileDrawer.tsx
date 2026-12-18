@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { ArrowRightIcon, MailIcon } from "@/components/ui/Icon";
-import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { contactChannels } from "@/data/site";
 import { heroCopy, navLabels } from "@/data/translations";
@@ -142,13 +141,6 @@ export function MobileDrawer({
         >
           {/* Clears the fixed header so the first row is never underneath it. */}
           <div className="h-[4.75rem] shrink-0" />
-
-          <div className="flex items-center justify-between px-4 pb-4">
-            <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-ink-faint uppercase">
-              Language
-            </span>
-            <LanguageSwitcher />
-          </div>
 
           <nav aria-label="Mobile" className="flex-1 px-4 pb-8">
             <m.ul

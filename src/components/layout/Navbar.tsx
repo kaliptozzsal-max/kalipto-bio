@@ -6,7 +6,6 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
 import { ThemeStyleSwitcher } from "@/components/ui/ThemeStyleSwitcher";
 import { siteConfig } from "@/data/site";
 import { heroCopy, navLabels } from "@/data/translations";
@@ -228,7 +227,6 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
             </ul>
 
             <div className="flex shrink-0 items-center gap-1.5">
-              <LanguageSwitcher className="hidden sm:inline-flex" />
               <ThemeStyleSwitcher compact />
               <Magnetic className="hidden shrink-0 sm:inline-flex">
                 <a

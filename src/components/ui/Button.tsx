@@ -9,20 +9,30 @@ type Size = "sm" | "md" | "lg";
 
 const base =
   "group relative inline-flex select-none items-center justify-center gap-2 " +
-  "rounded-xl border font-semibold isolate " +
+  "rounded-xl border font-semibold isolate overflow-hidden " +
   "transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-out " +
   "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] " +
   "disabled:pointer-events-none disabled:opacity-45 " +
   "aria-disabled:pointer-events-none aria-disabled:opacity-45";
 
+/* A single light sweep crosses the face of filled buttons on hover. */
+const sheen =
+  "after:absolute after:inset-0 after:pointer-events-none after:content-[''] " +
+  "after:bg-gradient-to-r after:from-transparent after:via-white/25 after:to-transparent " +
+  "after:-translate-x-[125%] after:skew-x-[-18deg] " +
+  "after:transition-transform after:duration-700 after:ease-out " +
+  "group-hover:after:translate-x-[125%]";
+
 const variants: Record<Variant, string> = {
   primary:
     "border-electric-400/50 bg-gradient-to-br from-electric-600 to-electric-700 text-white " +
     "shadow-[0_14px_34px_-18px_var(--color-electric-500)] " +
-    "hover:border-electric-300/70 hover:shadow-[0_18px_42px_-16px_var(--color-electric-400)]",
+    "hover:border-electric-300/70 hover:shadow-[0_18px_42px_-16px_var(--color-electric-400)] " +
+    sheen,
   secondary:
     "border-hairline-strong bg-white/[0.045] text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] " +
-    "hover:border-electric-300/40 hover:bg-white/[0.075]",
+    "hover:border-electric-300/40 hover:bg-white/[0.075] " +
+    sheen,
   ghost:
     "border-transparent bg-transparent text-ink-muted hover:bg-white/[0.05] hover:text-ink",
 };

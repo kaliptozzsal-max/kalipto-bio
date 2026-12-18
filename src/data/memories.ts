@@ -31,7 +31,7 @@ export const memoryEntries: readonly MemoryEntry[] = [
     summary:
       "I began learning technology and security in 2021 with a single old smartphone, reading late at night on a small screen with no laptop or mentor beside me.",
     reflection:
-      "ចាប់ផ្តើមសិក្សាដំបូងដោយទូរស័ព្ទចាស់មួយ: Starting alone taught me patience even when the tools in my hands were barely enough.",
+      "Starting alone taught me patience even when the tools in my hands were barely enough.",
     highlights: ["2021", "Self-Taught", "Old Smartphone"],
   },
   {
@@ -44,7 +44,7 @@ export const memoryEntries: readonly MemoryEntry[] = [
     summary:
       "Between 2022 and 2023 I stopped studying altogether. Learning alone made every hour feel pointless, like none of the effort would matter.",
     reflection:
-      "ឈប់សិក្សាព្រោះគិតថាគ្មានបានប្រយោជន៍: Stepping away was heavy, yet it made clear I still could not walk away from technology.",
+      "Stepping away was heavy, yet it made clear I still could not walk away from technology.",
     highlights: ["2022-2023", "Pause", "Quiet Doubt"],
   },
   {

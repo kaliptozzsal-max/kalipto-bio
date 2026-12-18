@@ -426,10 +426,7 @@ export function Sponsors() {
           {sponsorEntries.map((sponsor) => {
             const localized =
               copy.items[sponsor.id as keyof typeof copy.items] ?? sponsor;
-            const handleText =
-              locale === "km" && sponsor.handle === "Account Forgotten"
-                ? "បាត់គណនីទាក់ទង"
-                : sponsor.handle;
+            const handleText = sponsor.handle;
 
             return (
               <RevealItem

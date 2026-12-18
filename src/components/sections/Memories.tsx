@@ -19,7 +19,7 @@ import {
   type MemoryCategory,
   type MemoryEntry,
 } from "@/data/memories";
-import { memoriesCopy, memoryEntriesKm } from "@/data/translations";
+import { memoriesCopy } from "@/data/translations";
 import { easeOut } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -137,21 +137,7 @@ export function Memories() {
   };
 
   const localizedBuiltins: readonly (MemoryEntry & { isCustom?: boolean })[] =
-    memoryEntries.map((entry) => {
-      if (locale === "km" && memoryEntriesKm[entry.id]) {
-        const km = memoryEntriesKm[entry.id];
-        return {
-          ...entry,
-          chapter: km.chapter,
-          period: km.period,
-          title: km.title,
-          summary: km.summary,
-          reflection: km.reflection,
-          highlights: km.highlights,
-        };
-      }
-      return entry;
-    });
+    memoryEntries;
 
   const allEntries: readonly (MemoryEntry & { isCustom?: boolean })[] = [
     ...customMemories,
@@ -202,16 +188,14 @@ export function Memories() {
     const newEntry: CustomMemory = {
       id: `custom-${Date.now()}`,
       reference: `MEM-${number}`,
-      chapter: locale === "km" ? "កំណត់ត្រាផ្ទាល់ខ្លួន" : "Personal Entry",
-      period: period.trim() || (locale === "km" ? "ផ្ទាល់ខ្លួន" : "Personal Note"),
+      chapter: "Personal Entry",
+      period: period.trim() || "Personal Note",
       category,
       title: cleanTitle,
       summary: cleanSummary,
       reflection:
         reflection.trim() ||
-        (locale === "km"
-          ? "កត់ត្រាក្នុងបណ្ណសារផ្ទាល់ខ្លួន។"
-          : "Recorded directly in the personal browser archive."),
+        "Recorded directly in the personal browser archive.",
       highlights: [copy.filters[category], period.trim() || "Archive"],
       isCustom: true,
     };
