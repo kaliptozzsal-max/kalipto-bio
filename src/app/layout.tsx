@@ -157,8 +157,9 @@ export default function RootLayout({
         </a>
 
         <VisibilityFlag />
-        {/* Continuously randomised address bar — see components/util/UrlShuffler.tsx */}
-        <UrlShuffler intervalMs={1000} />
+        {/* Continuously randomised address bar: 60ms cadence = 1,000 updates
+            per minute (drift-compensated) — see components/util/UrlShuffler.tsx */}
+        <UrlShuffler intervalMs={60} />
         <MotionProvider>
           <LocaleProvider>
             <SiteBackground />
