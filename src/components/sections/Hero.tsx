@@ -11,7 +11,7 @@ import { heroCopy } from "@/data/translations";
 import { CyberProfileCard } from "./CyberProfileCard";
 import { HeroRoleTicker } from "./HeroRoleTicker";
 
-/** Executive heritage hero with full English / Khmer switching. */
+/** Executive heritage hero. */
 export function Hero() {
   const { locale } = useLocale();
   const copy = heroCopy[locale];
@@ -43,7 +43,7 @@ export function Hero() {
                 id="hero-title"
                 className="mt-4 text-[clamp(2.5rem,6.6vw,5rem)] leading-[1.06] font-semibold tracking-[-0.025em] sm:mt-5"
               >
-                <span className="text-gradient">{copy.name}</span>
+                <span className="text-gradient glitch-hero">{copy.name}</span>
               </h1>
             </RevealItem>
 

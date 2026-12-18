@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Container } from "@/components/ui/Container";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { StatusChip } from "@/components/ui/StatusChip";
 import { contactChannels, siteConfig } from "@/data/site";
 import { heroCopy, navLabels } from "@/data/translations";
 import type { NavLink } from "@/lib/navigation";
@@ -111,6 +112,11 @@ export function Footer({ links }: { links: readonly NavLink[] }) {
 
         <div className="mt-14 flex flex-col gap-4 border-t border-hairline pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1.5">
+            <StatusChip
+              label="System secure"
+              tone="secure"
+              className="mb-1.5 self-start"
+            />
             <p className="text-[0.8125rem] text-ink">{labels.footerLine1}</p>
             <p className="text-[0.75rem] text-ink-muted">
               {labels.footerLine2}

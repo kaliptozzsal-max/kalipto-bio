@@ -1,6 +1,7 @@
 import { FloatingShapes } from "./FloatingShapes";
 import { MouseSpotlight } from "./MouseSpotlight";
 import { Particles } from "./Particles";
+import { PlexusNetwork } from "./PlexusNetwork";
 import { WorldAtlasCanvas } from "./WorldAtlasCanvas";
 
 /**
@@ -17,6 +18,11 @@ export function SiteBackground() {
       <div className="absolute inset-0 bg-mesh" />
       <FloatingShapes />
       <div className="absolute inset-0 bg-grid mask-radial-fade opacity-30" />
+
+      {/* Cursor-reactive network plexus mesh */}
+      <div className="absolute inset-0 opacity-75">
+        <PlexusNetwork />
+      </div>
 
       {/* 60fps 3D armillary World Globe + inclined rings & comet arcs */}
       <div className="absolute inset-0 opacity-95">

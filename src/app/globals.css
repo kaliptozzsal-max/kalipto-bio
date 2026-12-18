@@ -471,6 +471,14 @@
   -webkit-text-fill-color: transparent;
 }
 
+/* Tactical HUD corner brackets (transparent middle, L-shaped corners). */
+@utility hud-frame {
+  background-image: var(--hud-bracket-image);
+  background-repeat: no-repeat;
+  background-size: var(--hud-bracket-size);
+  background-position: var(--hud-bracket-position);
+}
+
 /* ==========================================================================
    Mobile background cost
 
@@ -1188,6 +1196,51 @@ h1 {
   display: none;
 }
 
+/*
+ * Hero name micro-glitch: one slice-flicker on mount, and again whenever the
+ * pointer crosses the name. The duration nudge on :hover is what restarts the
+ * animation (re-declaring identical values would not).
+ */
+.glitch-hero {
+  display: inline-block;
+  animation: hero-glitch-burst 0.7s ease 1;
+}
+
+.glitch-hero:hover {
+  animation-duration: 0.62s;
+}
+
+@keyframes hero-glitch-burst {
+  0%,
+  14%,
+  100% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+  18% {
+    transform: translate(-3px, 1px);
+    clip-path: inset(14% 0 56% 0);
+    filter: drop-shadow(3px 0 rgba(255, 96, 96, 0.5));
+  }
+  26% {
+    transform: translate(3px, -1px);
+    clip-path: inset(62% 0 8% 0);
+    filter: drop-shadow(-3px 0 rgba(120, 170, 255, 0.42));
+  }
+  34% {
+    transform: translate(-2px, 0);
+    clip-path: inset(34% 0 38% 0);
+    filter: drop-shadow(2px 0 rgba(255, 96, 96, 0.34));
+  }
+  42%,
+  100% {
+    transform: translate(0);
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+}
+
 .cyber-card::before {
   content: "";
   position: absolute;
@@ -1200,8 +1253,46 @@ h1 {
   transition: border-color 300ms ease;
 }
 
+/* Tactical HUD corner brackets shared by cards and the command palette. */
+:root {
+  --hud-bracket-color: color-mix(
+    in srgb,
+    var(--color-electric-300) 60%,
+    transparent
+  );
+  --hud-bracket-image:
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color)),
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color)),
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color)),
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color)),
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color)),
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color)),
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color)),
+    linear-gradient(var(--hud-bracket-color), var(--hud-bracket-color));
+  --hud-bracket-size:
+    12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px, 1px 12px, 12px 1px,
+    1px 12px;
+  --hud-bracket-position:
+    left top, left top, right top, right top, left bottom, left bottom,
+    right bottom, right bottom;
+}
+
 .cyber-card::after {
-  display: none;
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: 20;
+  pointer-events: none;
+  background-image: var(--hud-bracket-image);
+  background-repeat: no-repeat;
+  background-size: var(--hud-bracket-size);
+  background-position: var(--hud-bracket-position);
+  opacity: 0.5;
+  transition: opacity 300ms ease;
+}
+
+.cyber-card:hover::after {
+  opacity: 1;
 }
 
 .cyber-card:hover::before {

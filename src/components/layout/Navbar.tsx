@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { CommandPalette } from "@/components/ui/CommandPalette";
+import { StatusChip } from "@/components/ui/StatusChip";
 import { ThemeStyleSwitcher } from "@/components/ui/ThemeStyleSwitcher";
 import { siteConfig } from "@/data/site";
 import { heroCopy, navLabels } from "@/data/translations";
@@ -150,23 +152,30 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
               menuOpen && "glass-strong",
             )}
           >
-            <a
-              href={isHome ? "#top" : "/"}
-              className="group flex min-h-11 shrink-0 items-center gap-2.5 rounded-full py-1 pr-2 text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap"
-            >
-              <span
-                aria-hidden="true"
-                className="relative grid size-8 shrink-0 place-items-center rounded-xl bg-electric-500/15 ring-1 ring-electric-400/40"
+            <div className="flex shrink-0 items-center gap-3">
+              <a
+                href={isHome ? "#top" : "/"}
+                className="group flex min-h-11 items-center gap-2.5 rounded-full py-1 pr-2 text-[0.9375rem] font-semibold tracking-tight whitespace-nowrap"
               >
-                <span className="font-[family-name:var(--font-serif)] text-xs font-bold tracking-tight text-electric-200">
-                  {siteConfig.monogram}
+                <span
+                  aria-hidden="true"
+                  className="relative grid size-8 shrink-0 place-items-center rounded-xl bg-electric-500/15 ring-1 ring-electric-400/40"
+                >
+                  <span className="font-[family-name:var(--font-serif)] text-xs font-bold tracking-tight text-electric-200">
+                    {siteConfig.monogram}
+                  </span>
+                  <span className="absolute inset-0 rounded-xl bg-electric-400/20 opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100" />
                 </span>
-                <span className="absolute inset-0 rounded-xl bg-electric-400/20 opacity-0 blur-md transition-opacity duration-500 group-hover:opacity-100" />
-              </span>
-              <span className="font-[family-name:var(--font-serif)] tracking-tight">
-                {displayName}
-              </span>
-            </a>
+                <span className="font-[family-name:var(--font-serif)] tracking-tight">
+                  {displayName}
+                </span>
+              </a>
+              <StatusChip
+                label="Secure"
+                tone="secure"
+                className="hidden md:inline-flex"
+              />
+            </div>
 
             <ul className="hidden items-center gap-0.5 xl:flex">
               {links.map((link) => {
@@ -227,6 +236,10 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
             </ul>
 
             <div className="flex shrink-0 items-center gap-1.5">
+              <CommandPalette
+                links={links}
+                triggerClassName="hidden sm:inline-flex"
+              />
               <ThemeStyleSwitcher compact />
               <Magnetic className="hidden shrink-0 sm:inline-flex">
                 <a
