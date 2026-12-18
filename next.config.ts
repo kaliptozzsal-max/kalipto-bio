@@ -122,6 +122,30 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+
+  /*
+   * Safety net for the URL shuffler (src/components/util/UrlShuffler.tsx):
+   * it rewrites the address bar to a random path every second via
+   * history.replaceState(), so a refresh or shared link can land on a path no
+   * route matches. `fallback` is only consulted after every static file, page,
+   * and dynamic route has been checked (Next.js routing order), so real pages
+   * always win and only genuinely unknown paths are served the home page
+   * instead of a 404. Known namespaces are excluded so their own not-found
+   * responses stay intact (e.g. /tools/misspelled still 404s), and the
+   * lookahead anchors on `(?:/|$)` so a path that merely starts with a
+   * namespace name ("/toolsXYZ") is still rewritten.
+   */
+  async rewrites() {
+    return {
+      fallback: [
+        {
+          source:
+            "/:slug((?!api(?:/|$)|_next(?:/|$)|tools(?:/|$)|notes(?:/|$)|arcade(?:/|$)|challenge(?:/|$)|open-source(?:/|$)|void(?:/|$)|favicon\\.ico$).+)",
+          destination: "/",
+        },
+      ],
+    };
+  },
 };
 
 /**

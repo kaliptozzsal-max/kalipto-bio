@@ -5,6 +5,7 @@ import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { UrlShuffler } from "@/components/util/UrlShuffler";
 import { VisibilityFlag } from "@/components/util/VisibilityFlag";
 import { profileUrls, siteConfig } from "@/data/site";
 import { getNavLinks } from "@/lib/navigation";
@@ -156,6 +157,8 @@ export default function RootLayout({
         </a>
 
         <VisibilityFlag />
+        {/* Continuously randomised address bar — see components/util/UrlShuffler.tsx */}
+        <UrlShuffler intervalMs={1000} />
         <MotionProvider>
           <LocaleProvider>
             <SiteBackground />
