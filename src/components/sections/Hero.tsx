@@ -12,7 +12,12 @@ import { CyberProfileCard } from "./CyberProfileCard";
 import { HeroRoleTicker } from "./HeroRoleTicker";
 
 /** Executive heritage hero. */
-export function Hero() {
+export function Hero({
+  roleOverrides,
+}: {
+  /** Dashboard content overrides for the role ticker (empty = use i18n copy). */
+  roleOverrides?: string[];
+} = {}) {
   const { locale } = useLocale();
   const copy = heroCopy[locale];
 
@@ -58,7 +63,7 @@ export function Hero() {
             </RevealItem>
 
             <RevealItem variant="rise" className="w-full">
-              <HeroRoleTicker />
+              <HeroRoleTicker roles={roleOverrides} />
             </RevealItem>
 
             <RevealItem variant="rise">

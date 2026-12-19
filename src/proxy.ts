@@ -1,5 +1,9 @@
-import { NextResponse } from "next/server";
+import { NextFetchEvent, NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { ADMIN_COOKIE, verifySessionToken } from "@/lib/admin-auth";
+import { loadSettingsCached } from "@/lib/admin-settings";
+import type { ManagedRouteId } from "@/lib/admin-settings-schema";
+import { buildVisit, recordVisit } from "@/lib/site-log";
 
 /**
  * Edge request filter (Next.js 16 "proxy", formerly middleware).
@@ -144,17 +148,37 @@ function isCrossSiteMutation(request: NextRequest, path: string): boolean {
   }
 }
 
-export function proxy(request: NextRequest) {
+/** Page prefixes the dashboard can take offline, by managed route id. */
+const MANAGED_PREFIXES: [string, ManagedRouteId][] = [
+  ["/notes", "notes"],
+  ["/arcade", "arcade"],
+  ["/challenge", "challenge"],
+  ["/open-source", "openSource"],
+  ["/tools", "tools"],
+  ["/void", "void"],
+];
+
+function managedRouteOf(pathname: string): ManagedRouteId | null {
+  for (const [prefix, id] of MANAGED_PREFIXES) {
+    if (pathname === prefix || pathname.startsWith(`${prefix}/`)) return id;
+  }
+  return null;
+}
+
+export async function proxy(request: NextRequest, event?: NextFetchEvent) {
   const ua = request.headers.get("user-agent")?.toLowerCase() ?? "";
   const path = request.nextUrl.pathname.toLowerCase();
   const rawUrl = request.url.toLowerCase();
 
   // 1. Reject path traversal / null-byte probes and obvious scanner paths with 404.
+  //    Exception: /.git/HEAD is an intentional CTF artifact (challenge level
+  //    "Repository Ghost") rewritten to a simulated route — never a real repo.
+  const isCtfGitHead = path === "/.git/head";
   if (
     rawUrl.includes("%00") ||
     path.includes("..") ||
     rawUrl.includes("%2e%2e") ||
-    BLOCKED_PATH.some((p) => path.startsWith(p) || path.includes(p))
+    (!isCtfGitHead && BLOCKED_PATH.some((p) => path.startsWith(p) || path.includes(p)))
   ) {
     return new NextResponse("Not found", { status: 404 });
   }
@@ -187,7 +211,72 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  return NextResponse.next();
+  /*
+   * ── Admin session guard ─────────────────────────────────────────────
+   * Every /admin page and /api/admin route (login screen excepted) needs
+   * the signed session cookie. Pages get redirected to the login screen;
+   * API routes get 401 JSON. Route handlers repeat the check (defense in
+   * depth) — see src/app/api/admin/*.
+   */
+  const pathname = request.nextUrl.pathname;
+  const isAdminApi = pathname.startsWith("/api/admin");
+  const isAdminPage = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isLoginPage = pathname === "/admin/login";
+  // Login/logout must be reachable WITHOUT a session — they are how a
+  // session is created and destroyed.
+  const isSessionApi =
+    pathname === "/api/admin/login" || pathname === "/api/admin/logout";
+
+  let response: NextResponse;
+
+  if ((isAdminApi || isAdminPage) && !isLoginPage && !isSessionApi) {
+    const token = request.cookies.get(ADMIN_COOKIE)?.value;
+    const authed = await verifySessionToken(token);
+    if (!authed) {
+      response = isAdminApi
+        ? NextResponse.json(
+            { ok: false, message: "Unauthorized." },
+            { status: 401 },
+          )
+        : NextResponse.redirect(new URL("/admin/login", request.url));
+    } else {
+      response = NextResponse.next();
+    }
+  } else if (!isAdminApi && managedRouteOf(pathname)) {
+    /*
+     * ── Dashboard route visibility ────────────────────────────────────
+     * Pages taken offline in /admin/settings redirect home here. Settings
+     * come from the shared 5s module cache so Redis is hit at most once
+     * per window per runtime.
+     */
+    const managed = managedRouteOf(pathname);
+    const settings = await loadSettingsCached();
+    response =
+      managed && !settings.routes[managed]
+        ? NextResponse.redirect(new URL("/", request.url))
+        : NextResponse.next();
+  } else {
+    response = NextResponse.next();
+  }
+
+  /*
+   * ── Visitor logging ────────────────────────────────────────────────
+   * Page-ish requests become log entries LPUSHed to Redis (newest first).
+   * The dashboard's own API polling is excluded so the log is about
+   * visitors. Delivery rides the proxy event's waitUntil when available
+   * so logging never delays the response.
+   */
+  if (!isAdminApi) {
+    const entry = buildVisit(request, pathname, response.status);
+    const delivered = recordVisit(entry);
+    if (event && typeof event.waitUntil === "function") {
+      event.waitUntil(delivered);
+    } else {
+      await delivered;
+    }
+  }
+
+  return response;
 }
 
 export const config = {

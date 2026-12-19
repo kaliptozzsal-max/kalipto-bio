@@ -76,6 +76,9 @@ export function ChallengeArena() {
   const [probeOutput, setProbeOutput] = useState<ProbeOutput | null>(null);
   const [metaOutput, setMetaOutput] = useState<string | null>(null);
   const [cookieOutput, setCookieOutput] = useState<string | null>(null);
+  const [wellknownOutput, setWellknownOutput] = useState<string | null>(null);
+  const [githeadOutput, setGitheadOutput] = useState<string | null>(null);
+  const [methodOutput, setMethodOutput] = useState<string | null>(null);
   const [shareStatus, setShareStatus] = useState<string | null>(null);
   const shareTimerRef = useRef<number | null>(null);
 
@@ -130,6 +133,51 @@ export function ChallengeArena() {
       setFeedback({
         tone: "error",
         message: "The robots clue could not be loaded. Open the raw route directly.",
+      });
+    }
+  }
+
+  async function loadWellKnown() {
+    setFeedback(null);
+    try {
+      const response = await fetch("/.well-known/security.txt", { cache: "no-store" });
+      if (!response.ok) throw new Error("unavailable");
+      setWellknownOutput(await response.text());
+    } catch {
+      setFeedback({
+        tone: "error",
+        message: "The security.txt clue could not be loaded. Open /.well-known/security.txt directly.",
+      });
+    }
+  }
+
+  async function loadGitHead() {
+    setFeedback(null);
+    try {
+      const response = await fetch("/.git/HEAD", { cache: "no-store" });
+      if (!response.ok) throw new Error("unavailable");
+      setGitheadOutput(await response.text());
+    } catch {
+      setFeedback({
+        tone: "error",
+        message: "The simulated .git/HEAD clue could not be loaded. Open /.git/HEAD directly.",
+      });
+    }
+  }
+
+  async function runMethodProbe() {
+    setFeedback(null);
+    try {
+      const response = await fetch("/api/challenge/probe", {
+        method: "OPTIONS",
+        cache: "no-store",
+      });
+      const header = response.headers.get("x-kalipto-method");
+      setMethodOutput(header ?? "X-Kalipto-Method not exposed.");
+    } catch {
+      setFeedback({
+        tone: "error",
+        message: "The OPTIONS probe could not be reached.",
       });
     }
   }
@@ -217,7 +265,7 @@ export function ChallengeArena() {
       if (navigator.share) {
         await navigator.share({
           title: "Kalipto Breach Challenge",
-          text: "Can you capture all ten fictional CTF flags?",
+          text: `Can you capture all ${challengeLevels.length} fictional CTF flags?`,
           url,
         });
         setShareStatus("Challenge link shared.");
@@ -254,14 +302,14 @@ export function ChallengeArena() {
     <div className={`${styles.challengeRoot} relative pt-28 pb-20 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-36`}>
       <Container size="wide">
         <SectionHeading
-          eyebrow="Isolated CTF · 10 levels"
+          eyebrow={`Isolated CTF · ${challengeLevels.length} levels`}
           align="left"
           title={
             <>
               Kalipto <span className="text-gradient">Breach Challenge</span>
             </>
           }
-          subtitle="Hack the fictional sandbox—not the real portfolio. Ten harmless flags across Easy, Medium, Hard, and Insane tiers."
+          subtitle={`Hack the fictional sandbox—not the real portfolio. ${challengeLevels.length} harmless flags across Medium, Hard, Insane, and Operator tiers.`}
         />
 
         <div className="mt-7 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-center">
@@ -461,6 +509,24 @@ export function ChallengeArena() {
                 </div>
               ) : null}
 
+              {activeId === "wellknown" ? (
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap gap-3">
+                    <Button onClick={() => void loadWellKnown()} variant="secondary" iconLeft={<TerminalIcon />}>
+                      Load security.txt
+                    </Button>
+                    <Button href="/.well-known/security.txt" external variant="ghost" iconRight={<ExternalLinkIcon />}>
+                      Open raw text
+                    </Button>
+                  </div>
+                  {wellknownOutput ? (
+                    <pre className={`${styles.terminalOutput} p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink-muted}`}>
+                      {wellknownOutput}
+                    </pre>
+                  ) : null}
+                </div>
+              ) : null}
+
               {activeId === "cipher" ? (
                 <div>
                   <p className="overflow-x-auto rounded-xl border border-electric-500/20 bg-black/40 p-4 font-mono text-sm tracking-[0.08em] text-electric-100">
@@ -496,6 +562,39 @@ export function ChallengeArena() {
                     <pre className={`${styles.terminalOutput} mt-3 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap break-all text-electric-200`}>
                       ctf_trail = {cookieOutput}
                     </pre>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {activeId === "githead" ? (
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-wrap gap-3">
+                    <Button onClick={() => void loadGitHead()} variant="secondary" iconLeft={<TerminalIcon />}>
+                      Read simulated .git/HEAD
+                    </Button>
+                    <Button href="/.git/HEAD" external variant="ghost" iconRight={<ExternalLinkIcon />}>
+                      Open raw text
+                    </Button>
+                  </div>
+                  {githeadOutput ? (
+                    <pre className={`${styles.terminalOutput} p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink-muted}`}>
+                      {githeadOutput}
+                    </pre>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {activeId === "methods" ? (
+                <div>
+                  <Button onClick={() => void runMethodProbe()} variant="secondary" iconLeft={<TerminalIcon />}>
+                    Send OPTIONS probe
+                  </Button>
+                  {methodOutput ? (
+                    <div className={`${styles.terminalOutput} mt-3 space-y-2 p-4 font-mono text-xs leading-relaxed`}>
+                      <p className="text-ink-faint">OPTIONS /api/challenge/probe → 200</p>
+                      <p className="break-all text-electric-200">X-Kalipto-Method: {methodOutput}</p>
+                      <p className="text-ink-faint">Decode the value from Base64.</p>
+                    </div>
                   ) : null}
                 </div>
               ) : null}

@@ -11,7 +11,7 @@ export type NavLink = {
   kind: "anchor" | "route";
 };
 
-export function getNavLinks(): NavLink[] {
+export function getNavLinks(options?: { notes?: boolean }): NavLink[] {
   const links: NavLink[] = [
     { label: "About", href: "#about", kind: "anchor" },
     { label: "Archive", href: "#memories", kind: "anchor" },
@@ -22,7 +22,10 @@ export function getNavLinks(): NavLink[] {
     { label: "Stack", href: "#stack", kind: "anchor" },
   ];
 
-  if (hasPublishedNotes()) {
+  // The admin dashboard can take Notes offline (routes.notes=false); the
+  // link then disappears everywhere it is derived — navbar, footer, palette.
+  const notesEnabled = options?.notes ?? true;
+  if (notesEnabled && hasPublishedNotes()) {
     links.push({ label: "Notes", href: "/notes", kind: "route" });
   }
 

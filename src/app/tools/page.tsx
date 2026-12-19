@@ -6,6 +6,8 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { ArrowRightIcon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { siteConfig } from "@/data/site";
+import { loadSettingsCached } from "@/lib/admin-settings";
+import type { ManagedToolId } from "@/lib/admin-settings-schema";
 
 export const metadata: Metadata = {
   title: "Developer Tools",
@@ -93,7 +95,17 @@ const tools: Tool[] = [
   },
 ];
 
-export default function ToolsPage() {
+export default async function ToolsPage() {
+  // Dashboard can hide tools and override their display names
+  // (/admin/settings → Tools) — changes appear within the 30s window.
+  const settings = await loadSettingsCached();
+  const visibleTools = tools
+    .filter((tool) => settings.tools[tool.slug as ManagedToolId]?.enabled)
+    .map((tool) => {
+      const override = settings.tools[tool.slug as ManagedToolId]?.name;
+      return override ? { ...tool, name: override } : tool;
+    });
+
   return (
     <div className="relative pt-28 pb-16 sm:pt-32 sm:pb-24 lg:pt-40 lg:pb-36">
       <Container size="wide">
@@ -127,7 +139,7 @@ export default function ToolsPage() {
           stagger={0.05}
           className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {tools.map((tool) => (
+          {visibleTools.map((tool) => (
             <RevealItem
               key={tool.slug}
               as="li"

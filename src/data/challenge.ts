@@ -1,9 +1,12 @@
 export const CHALLENGE_LEVEL_IDS = [
   "source",
   "robots",
+  "wellknown",
   "cipher",
   "header",
   "cookie",
+  "githead",
+  "methods",
   "meta",
   "rot13",
   "epoch",
@@ -88,8 +91,21 @@ export const challengeLevels: readonly ChallengeLevel[] = [
     hint: "The commented value is standard Base64. Decode it to reveal KALIPTO{...}.",
   },
   {
-    id: "cipher",
+    id: "wellknown",
     number: "03",
+    name: "Standard Disclosure",
+    vector: "security.txt discovery",
+    tier: "Medium",
+    points: 230,
+    briefing:
+      "A standard security contact file sits at the well-known path. Real operators publish one; this one leaks a training flag inside a comment.",
+    objective:
+      "Open /.well-known/security.txt, copy the KALIPTO{...} flag from the comment line, and submit it.",
+    hint: "RFC 9116 places security.txt at /.well-known/security.txt. Lines starting with # are comments.",
+  },
+  {
+    id: "cipher",
+    number: "04",
     name: "Double Cipher",
     vector: "Layered Base64",
     tier: "Medium",
@@ -102,7 +118,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "header",
-    number: "04",
+    number: "05",
     name: "Hex Specter",
     vector: "Hex-encoded response header",
     tier: "Hard",
@@ -115,7 +131,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "cookie",
-    number: "05",
+    number: "06",
     name: "Cookie Trail",
     vector: "Base64url cookie",
     tier: "Hard",
@@ -127,8 +143,34 @@ export const challengeLevels: readonly ChallengeLevel[] = [
     hint: "Base64url uses - and _ and drops padding. Convert it to standard Base64 or use a Base64url decoder.",
   },
   {
+    id: "githead",
+    number: "07",
+    name: "Repository Ghost",
+    vector: "Simulated .git metadata",
+    tier: "Hard",
+    points: 340,
+    briefing:
+      "A simulated Git metadata file is exposed at the repository head path — a classic misconfiguration, staged here as a harmless training artifact. Nothing real is stored.",
+    objective:
+      "Request /.git/HEAD and read the ref line — the branch name contains KALIPTO{...}. Submit it.",
+    hint: "GET /.git/HEAD returns 'ref: refs/heads/...'. The branch name is the flag.",
+  },
+  {
+    id: "methods",
+    number: "08",
+    name: "Verb Walker",
+    vector: "HTTP method probing",
+    tier: "Hard",
+    points: 360,
+    briefing:
+      "The sandbox probe answers GET with headers and a cookie. But servers speak many verbs — time to try a different one.",
+    objective:
+      "Send an OPTIONS request to /api/challenge/probe, read the X-Kalipto-Method response header, Base64-decode it, and submit the flag.",
+    hint: "fetch(url, { method: 'OPTIONS' }) or curl -X OPTIONS. The header value is standard Base64.",
+  },
+  {
     id: "meta",
-    number: "06",
+    number: "09",
     name: "Vigenere Meta",
     vector: "Vigenere cipher",
     tier: "Hard",
@@ -141,7 +183,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "rot13",
-    number: "07",
+    number: "10",
     name: "ROT47 Mirror",
     vector: "ROT47 substitution",
     tier: "Hard",
@@ -154,7 +196,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "epoch",
-    number: "08",
+    number: "11",
     name: "Base32 Node",
     vector: "Base32 decoding",
     tier: "Insane",
@@ -167,7 +209,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "xor",
-    number: "09",
+    number: "12",
     name: "XOR Phantom",
     vector: "Repeating-key XOR",
     tier: "Insane",
@@ -180,7 +222,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "vault",
-    number: "10",
+    number: "13",
     name: "Triple Chain",
     vector: "Multi-round decode chain",
     tier: "Insane",
@@ -193,7 +235,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "jwt",
-    number: "11",
+    number: "14",
     name: "Token Forge",
     vector: "JWT / HS256 analysis",
     tier: "Operator",
@@ -206,7 +248,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "crack",
-    number: "12",
+    number: "15",
     name: "Hash Crack",
     vector: "Brute-force / SHA-256",
     tier: "Operator",
@@ -219,7 +261,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "xorkey",
-    number: "13",
+    number: "16",
     name: "Key Recovery",
     vector: "Known-plaintext / repeating-key XOR",
     tier: "Operator",
@@ -232,7 +274,7 @@ export const challengeLevels: readonly ChallengeLevel[] = [
   },
   {
     id: "chain",
-    number: "14",
+    number: "17",
     name: "Operator Ascended",
     vector: "Multi-step reasoning",
     tier: "Operator",

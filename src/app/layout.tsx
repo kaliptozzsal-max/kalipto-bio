@@ -8,9 +8,20 @@ import { MotionProvider } from "@/components/motion/MotionProvider";
 import { UrlShuffler } from "@/components/util/UrlShuffler";
 import { VisibilityFlag } from "@/components/util/VisibilityFlag";
 import { profileUrls, siteConfig } from "@/data/site";
+import { loadContentCached, loadSettingsCached } from "@/lib/admin-settings";
 import { getNavLinks } from "@/lib/navigation";
 import { safeJsonLd } from "@/lib/utils";
 import "./globals.css";
+
+/*
+ * CMS pick-up window: settings/content live in Redis (edited from /admin),
+ * and a 30-second revalidation keeps public pages ISR-cached — dashboard
+ * changes appear within 30s without a redeploy, without giving up the
+ * static-HTML performance profile. Admin pages render dynamically on their
+ * own (cookies() in the panel layout). Development revalidates every
+ * second so e2e tests (and local tinkering) see changes immediately.
+ */
+export const revalidate = process.env.NODE_ENV === "development" ? 1 : 30;
 
 /*
  * Typography: one self-hosted variable family (Inter), declared in
@@ -27,33 +38,40 @@ import "./globals.css";
  * small uppercase labels.
  */
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: `${siteConfig.name} | ${siteConfig.tagline}`,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  applicationName: siteConfig.name,
-  keywords: [...siteConfig.keywords],
-  authors: [{ name: siteConfig.name, url: siteConfig.url }],
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
-  alternates: { canonical: "/" },
-  category: "technology",
-  openGraph: {
-    type: "website",
-    locale: siteConfig.locale,
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.tagline}`,
-    description: siteConfig.description,
-  },
+export async function generateMetadata(): Promise<Metadata> {
+  // Dashboard content overrides win over the compiled defaults; empty
+  // fields fall back to src/data/site.ts.
+  const content = await loadContentCached();
+  const tagline = content.tagline || siteConfig.tagline;
+  const description = content.description || siteConfig.description;
+
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: {
+      default: `${siteConfig.name} | ${tagline}`,
+      template: `%s | ${siteConfig.name}`,
+    },
+    description,
+    applicationName: siteConfig.name,
+    keywords: [...siteConfig.keywords],
+    authors: [{ name: siteConfig.name, url: siteConfig.url }],
+    creator: siteConfig.name,
+    publisher: siteConfig.name,
+    alternates: { canonical: "/" },
+    category: "technology",
+    openGraph: {
+      type: "website",
+      locale: siteConfig.locale,
+      url: siteConfig.url,
+      siteName: siteConfig.name,
+      title: `${siteConfig.name} | ${tagline}`,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${siteConfig.name} | ${tagline}`,
+      description,
+    },
   robots: {
     index: true,
     follow: true,
@@ -66,7 +84,8 @@ export const metadata: Metadata = {
     },
   },
   formatDetection: { telephone: false, address: false, email: false },
-};
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0f0d0b",
@@ -81,18 +100,24 @@ export const viewport: Viewport = {
  * Person schema. States only verifiable, supplied facts — no invented job
  * titles, employers, credentials or dates.
  */
-function StructuredData() {
+function StructuredData({
+  description,
+  location,
+}: {
+  description: string;
+  location: string;
+}) {
   const json = {
     "@context": "https://schema.org",
     "@type": "Person",
     name: siteConfig.name,
     url: siteConfig.url,
-    description: siteConfig.description,
+    description,
     email: siteConfig.email,
     telephone: siteConfig.phone,
     address: {
       "@type": "PostalAddress",
-      addressCountry: siteConfig.location,
+      addressCountry: location,
     },
     knowsAbout: [...siteConfig.keywords],
     sameAs: profileUrls,
@@ -106,9 +131,14 @@ function StructuredData() {
   );
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const [settings, content] = await Promise.all([
+    loadSettingsCached(),
+    loadContentCached(),
+  ]);
+
   /*
    * The font is referenced from the stylesheet, so the browser would only
    * discover it after CSS is parsed. Preloading starts the download in parallel
@@ -123,7 +153,7 @@ export default function RootLayout({
     crossOrigin: "anonymous",
   });
 
-  const navLinks = getNavLinks();
+  const navLinks = getNavLinks({ notes: settings.routes.notes });
 
   return (
     <html
@@ -157,9 +187,22 @@ export default function RootLayout({
         </a>
 
         <VisibilityFlag />
+        {/* Dashboard-controlled announcement bar ("" = off). */}
+        {settings.announcement && (
+          <div
+            role="status"
+            className="relative z-40 border-b border-electric-300/25 bg-void-900/95 px-4 py-2 text-center font-mono text-[11px] uppercase tracking-widest text-electric-200"
+          >
+            {settings.announcement}
+          </div>
+        )}
         {/* Continuously randomised address bar: 60ms cadence = 1,000 updates
-            per minute (drift-compensated) — see components/util/UrlShuffler.tsx */}
-        <UrlShuffler intervalMs={60} />
+            per minute (drift-compensated) — see components/util/UrlShuffler.tsx.
+            Cadence and on/off state are live-controlled from /admin/settings. */}
+        <UrlShuffler
+          enabled={settings.shuffler.enabled}
+          intervalMs={settings.shuffler.intervalMs}
+        />
         <MotionProvider>
           <LocaleProvider>
             <SiteBackground />
@@ -174,7 +217,10 @@ export default function RootLayout({
           </LocaleProvider>
         </MotionProvider>
 
-        <StructuredData />
+        <StructuredData
+          description={content.description || siteConfig.description}
+          location={content.location || siteConfig.location}
+        />
       </body>
     </html>
   );

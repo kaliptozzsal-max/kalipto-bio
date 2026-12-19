@@ -9,3 +9,7 @@ Expires: 2027-07-31T00:00:00.000Z
 Preferred-Languages: en, km
 
 Canonical: https://kaliptosal.com/.well-known/security.txt
+
+# This is a fictional CTF clue, not an operational contact policy.
+# Training flag: KALIPTO{SECURITY_TXT_DISCOVERED}
+# NEXT: /.git/HEAD simulates a leaked repository head file.

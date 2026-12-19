@@ -71,6 +71,10 @@ export function UrlShuffler({
     const origin = performance.now();
 
     function shuffle() {
+      // Never touch the admin dashboard: a replaced URL there would break
+      // refresh, deep links, and form flows. The check runs every tick so
+      // client-side navigation into /admin pauses writes immediately.
+      if (window.location.pathname.startsWith("/admin")) return;
       const { search, hash } = window.location;
       const next = `/${randomPath(pathLength)}${search}${hash}`;
       // history.state carries Next's per-entry router metadata — passing it

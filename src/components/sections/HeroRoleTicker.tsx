@@ -9,11 +9,14 @@ const INTERVAL_MS = 3400;
 
 /**
  * Interactive discipline selector with calm auto-cycling and live EN/KM copy.
+ * `roles` (optional) replaces the i18n list when the dashboard provides
+ * content overrides — one shared list across both locales in that case.
  */
-export function HeroRoleTicker() {
+export function HeroRoleTicker({ roles: roleOverride }: { roles?: string[] }) {
   const { locale } = useLocale();
   const copy = heroCopy[locale];
-  const roles = copy.roles;
+  const roles =
+    roleOverride && roleOverride.length > 0 ? roleOverride : copy.roles;
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 

@@ -137,6 +137,14 @@ const nextConfig: NextConfig = {
    */
   async rewrites() {
     return {
+      // Intentional CTF artifact (Breach Challenge level "Repository Ghost"):
+      // serve a SIMULATED /.git/HEAD from a normal API route. Nothing real.
+      beforeFiles: [
+        {
+          source: "/.git/HEAD",
+          destination: "/api/challenge/git-head",
+        },
+      ],
       fallback: [
         {
           source:
