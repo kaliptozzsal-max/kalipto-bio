@@ -18,10 +18,12 @@ import "./globals.css";
  * and a 30-second revalidation keeps public pages ISR-cached — dashboard
  * changes appear within 30s without a redeploy, without giving up the
  * static-HTML performance profile. Admin pages render dynamically on their
- * own (cookies() in the panel layout). Development revalidates every
- * second so e2e tests (and local tinkering) see changes immediately.
+ * own (cookies() in the panel layout). The value must be a static literal
+ * (Next's build rejects non-analyzable expressions); development renders
+ * fresh every request anyway, and saves null the in-process caches so
+ * local tests see changes immediately.
  */
-export const revalidate = process.env.NODE_ENV === "development" ? 1 : 30;
+export const revalidate = 30;
 
 /*
  * Typography: one self-hosted variable family (Inter), declared in
