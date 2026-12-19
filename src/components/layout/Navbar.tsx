@@ -170,11 +170,9 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
                   {displayName}
                 </span>
               </a>
-              <StatusChip
-                label="Secure"
-                tone="secure"
-                className="hidden md:inline-flex"
-              />
+              <span className="hidden md:block">
+                <StatusChip label="Secure" tone="secure" />
+              </span>
             </div>
 
             <ul className="hidden items-center gap-0.5 xl:flex">
@@ -241,14 +239,16 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
                 triggerClassName="hidden sm:inline-flex"
               />
               <ThemeStyleSwitcher compact />
-              <Magnetic className="hidden shrink-0 sm:inline-flex">
+              <span className="hidden shrink-0 sm:inline-flex">
+                <Magnetic>
                 <a
                   href={isHome ? "#contact" : "/#contact"}
                   className="inline-flex h-11 items-center whitespace-nowrap rounded-full border border-electric-400/45 bg-gradient-to-br from-electric-600 to-electric-700 px-3.5 text-[0.8125rem] font-medium text-white shadow-[0_8px_24px_-12px_var(--color-electric-500)] transition-all duration-300 hover:border-electric-300/70 hover:shadow-[0_12px_30px_-10px_var(--color-electric-400)] lg:h-9"
                 >
                   {labels.cta}
                 </a>
-              </Magnetic>
+                </Magnetic>
+              </span>
 
               <MenuToggle
                 ref={toggleRef}

@@ -122,7 +122,7 @@ export default async function ToolsPage() {
         />
 
         <Reveal variant="fadeIn" className="mt-6">
-          <p className="inline-flex items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-3.5 py-1.5 font-mono text-[0.6875rem] tracking-wide text-ink-faint">
+          <p className="hidden items-center gap-2 rounded-full border border-hairline bg-white/[0.03] px-3.5 py-1.5 font-mono text-[0.6875rem] tracking-wide text-ink-faint sm:inline-flex">
             <kbd className="rounded border border-hairline bg-white/[0.05] px-1.5 py-0.5 text-[0.625rem]">
               Ctrl
             </kbd>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 import { LogsViewer } from "@/components/admin/LogsViewer";
 import { readLogs } from "@/lib/site-log";
 
@@ -26,13 +27,11 @@ export default async function AdminLogsPage({
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold text-white">Visitor logs</h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          IP, coarse location, request, device, and referrer — newest first,
-          up to 5,000 entries retained in Redis.
-        </p>
-      </div>
+      <AdminPageHeader
+        kicker="Telemetry"
+        title="Visitor logs"
+        description="IP, coarse location, request, device, and referrer — newest first, up to 5,000 entries retained in Redis."
+      />
       <LogsViewer entries={entries} total={total} offset={offset} />
     </div>
   );

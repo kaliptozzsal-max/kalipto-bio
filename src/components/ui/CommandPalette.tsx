@@ -245,7 +245,8 @@ export function CommandPalette({
       aria-label="Open command palette"
       title="Search — Ctrl/⌘ K"
       className={cn(
-        "inline-flex h-11 items-center gap-2 rounded-full border border-hairline-strong bg-white/[0.045] px-3 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-muted transition-all duration-300 hover:border-electric-300/40 hover:text-ink lg:h-9",
+        "h-11 items-center gap-2 rounded-full border border-hairline-strong bg-white/[0.045] px-3 font-mono text-[0.6875rem] tracking-[0.08em] text-ink-muted transition-all duration-300 hover:border-electric-300/40 hover:text-ink lg:h-9",
+        "hidden sm:inline-flex",
         triggerClassName,
       )}
     >

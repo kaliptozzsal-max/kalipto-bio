@@ -25,28 +25,36 @@ export default async function AdminPanelLayout({
 
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      {/* Soft emerald aurora so the panel feels like part of the site
+          instead of a flat utility page. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_65%_100%_at_50%_0%,rgba(16,185,129,0.12),transparent_70%)]"
+      />
       {/* z-[60] + opaque background: the public site navbar is fixed at
           z-50 and would otherwise float over (and intercept clicks on) the
           admin header. */}
       <header className="sticky top-0 z-[60] border-b border-white/10 bg-zinc-950">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-8">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-baseline gap-3">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-3 py-3 sm:px-6 sm:py-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-baseline gap-3">
               <span className="font-mono text-xs uppercase tracking-[0.3em] text-emerald-400">
                 Kalipto
               </span>
-              <span className="text-sm font-semibold text-white">
+              <span className="truncate text-sm font-semibold text-white">
                 Control Panel
               </span>
             </div>
-            <span className="hidden font-mono text-[11px] text-zinc-600 sm:block">
+            <span className="hidden shrink-0 font-mono text-[11px] text-zinc-600 sm:block">
               session · 24h
             </span>
           </div>
           <AdminNav />
         </div>
       </header>
-      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">{children}</main>
+      <main className="relative mx-auto max-w-6xl px-3 pb-20 pt-6 sm:px-6 sm:pt-8">
+        {children}
+      </main>
     </div>
   );
 }

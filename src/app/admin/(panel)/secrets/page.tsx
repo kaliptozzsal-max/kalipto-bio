@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdminPageHeader } from "@/components/admin/AdminPageHeader";
 
 export const metadata: Metadata = { title: "Secrets" };
 
@@ -35,20 +36,19 @@ function isSet(key: string): boolean {
 export default function AdminSecretsPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-xl font-semibold text-white">Secrets</h1>
-        <p className="mt-1 text-sm text-zinc-400">
-          Which credentials this deployment has — status only, never values.
-        </p>
-      </div>
+      <AdminPageHeader
+        kicker="Credentials"
+        title="Secrets"
+        description="Which credentials this deployment has — status only, never values."
+      />
 
-      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200">
+      <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-relaxed text-amber-200">
         Values are intentionally not shown anywhere in the dashboard (and never
         leave the server). To view or rotate a secret, use the Vercel project
         settings or your local <code className="font-mono">.env.local</code>.
       </div>
 
-      <section className="overflow-hidden rounded-xl border border-white/10">
+      <section className="overflow-x-auto rounded-2xl border border-white/10">
         <table className="w-full text-left text-sm">
           <thead className="bg-white/[0.04] font-mono text-[11px] uppercase tracking-wider text-zinc-500">
             <tr>
@@ -84,7 +84,7 @@ export default function AdminSecretsPage() {
         </table>
       </section>
 
-      <section className="overflow-hidden rounded-xl border border-white/10">
+      <section className="overflow-x-auto rounded-2xl border border-white/10">
         <h2 className="border-b border-white/10 bg-white/[0.04] px-4 py-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
           Non-secret configuration
         </h2>

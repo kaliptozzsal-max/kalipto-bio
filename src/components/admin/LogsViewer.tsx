@@ -55,9 +55,9 @@ export function LogsViewer({
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Filter by IP, path, country, device…"
-          className="w-full max-w-xs rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-sm text-white outline-none focus:border-emerald-500/50"
+          className="min-h-11 w-full max-w-xs rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
         />
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-400">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 text-sm text-zinc-400 transition-colors has-[:checked]:border-emerald-500/40 has-[:checked]:text-emerald-300">
           <input
             type="checkbox"
             checked={auto}
@@ -69,7 +69,7 @@ export function LogsViewer({
         <button
           type="button"
           onClick={() => router.refresh()}
-          className="rounded-lg border border-white/10 px-3 py-2 text-sm text-zinc-300 transition hover:bg-white/5"
+          className="min-h-11 rounded-lg border border-white/10 px-4 text-sm text-zinc-300 transition hover:bg-white/5"
         >
           Refresh
         </button>
@@ -79,6 +79,9 @@ export function LogsViewer({
       </div>
 
       <div className="overflow-x-auto rounded-xl border border-white/10">
+        <p className="px-4 pt-2 font-mono text-[10px] text-zinc-600 sm:hidden">
+          swipe the table sideways →
+        </p>
         <table className="w-full min-w-[720px] text-left text-xs">
           <thead className="bg-white/[0.04] font-mono uppercase tracking-wider text-zinc-500">
             <tr>
@@ -93,7 +96,10 @@ export function LogsViewer({
           </thead>
           <tbody className="divide-y divide-white/5 font-mono text-zinc-400">
             {visible.map((e, i) => (
-              <tr key={`${e.t}-${i}`} className="hover:bg-white/[0.02]">
+              <tr
+                key={`${e.t}-${i}`}
+                className="transition-colors even:bg-white/[0.015] hover:bg-emerald-500/[0.06]"
+              >
                 <td className="whitespace-nowrap px-3 py-2 text-zinc-500">
                   {e.t.slice(0, 19).replace("T", " ")}
                 </td>
@@ -148,7 +154,7 @@ export function LogsViewer({
             router.push(`/admin/logs?offset=${Math.max(0, offset - PAGE_SIZE)}`)
           }
           disabled={offset === 0}
-          className="rounded-lg border border-white/10 px-3 py-2 text-sm text-zinc-300 transition hover:bg-white/5 disabled:opacity-40"
+          className="min-h-11 rounded-lg border border-white/10 px-4 text-sm text-zinc-300 transition hover:bg-white/5 disabled:opacity-40"
         >
           ← Newer
         </button>
@@ -161,7 +167,7 @@ export function LogsViewer({
             router.push(`/admin/logs?offset=${offset + PAGE_SIZE}`)
           }
           disabled={offset + PAGE_SIZE >= total}
-          className="rounded-lg border border-white/10 px-3 py-2 text-sm text-zinc-300 transition hover:bg-white/5 disabled:opacity-40"
+          className="min-h-11 rounded-lg border border-white/10 px-4 text-sm text-zinc-300 transition hover:bg-white/5 disabled:opacity-40"
         >
           Older →
         </button>

@@ -11,7 +11,11 @@ const ITEMS = [
   { href: "/admin/secrets", label: "Secrets" },
 ] as const;
 
-/** Section navigation + logout for the admin shell. */
+/**
+ * Section navigation + logout for the admin shell. The tab strip scrolls
+ * horizontally on narrow screens (never wraps, never pushes the logout
+ * button off-screen); logout stays pinned to the right.
+ */
 export function AdminNav() {
   const pathname = usePathname();
   const router = useRouter();
@@ -26,30 +30,33 @@ export function AdminNav() {
   }
 
   return (
-    <nav className="flex flex-wrap items-center gap-1 sm:gap-2">
-      {ITEMS.map((item) => {
-        const active =
-          item.href === "/admin"
-            ? pathname === "/admin"
-            : pathname.startsWith(item.href);
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={
-              active
-                ? "rounded-md bg-white/10 px-3 py-1.5 text-sm font-medium text-white"
-                : "rounded-md px-3 py-1.5 text-sm text-zinc-400 transition hover:bg-white/5 hover:text-white"
-            }
-          >
-            {item.label}
-          </Link>
-        );
-      })}
+    <nav className="flex items-center gap-2" aria-label="Admin sections">
+      <div className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {ITEMS.map((item) => {
+          const active =
+            item.href === "/admin"
+              ? pathname === "/admin"
+              : pathname.startsWith(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              className={
+                active
+                  ? "min-h-11 shrink-0 rounded-full bg-emerald-500/15 px-4 text-sm font-medium text-emerald-300 ring-1 ring-emerald-500/30 transition-colors"
+                  : "min-h-11 shrink-0 rounded-full px-4 text-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
+              }
+            >
+              <span className="flex h-full items-center">{item.label}</span>
+            </Link>
+          );
+        })}
+      </div>
       <button
         type="button"
         onClick={logout}
-        className="ml-auto rounded-md border border-red-500/30 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/10"
+        className="min-h-11 shrink-0 rounded-full border border-red-500/40 px-4 text-sm font-medium text-red-400 transition-colors hover:bg-red-500/10"
       >
         Log out
       </button>

@@ -119,10 +119,10 @@ export function SettingsForm() {
       )}
 
       {/* Shuffler + announcement */}
-      <section className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 className="text-sm font-semibold text-white">Site behavior</h2>
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Site behavior</h2>
         <div className="mt-4 grid gap-5 sm:grid-cols-2">
-          <label className="flex items-start gap-3 text-sm text-zinc-300">
+          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-transparent px-2 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-emerald-500/30 has-[:checked]:bg-emerald-500/[0.08]">
             <input
               type="checkbox"
               checked={settings.shuffler.enabled}
@@ -155,7 +155,7 @@ export function SettingsForm() {
                   },
                 })
               }
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 font-mono text-white outline-none focus:border-emerald-500/50"
+              className="mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 font-mono text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
             />
           </label>
           <label className="block text-sm text-zinc-300 sm:col-span-2">
@@ -166,15 +166,15 @@ export function SettingsForm() {
               value={settings.announcement}
               onChange={(e) => update({ announcement: e.target.value })}
               placeholder="e.g. New write-up published — read the archive"
-              className="mt-1.5 w-full rounded-lg border border-white/10 bg-black/40 px-3 py-2 text-white outline-none focus:border-emerald-500/50"
+              className="mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
             />
           </label>
         </div>
       </section>
 
       {/* Home sections */}
-      <section className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 className="text-sm font-semibold text-white">Home sections</h2>
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Home sections</h2>
         <p className="mt-1 text-xs text-zinc-500">
           Hide sections from the landing page without touching code.
         </p>
@@ -182,7 +182,7 @@ export function SettingsForm() {
           {HOME_SECTIONS.map((id) => (
             <label
               key={id}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300"
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-emerald-500/40 has-[:checked]:bg-emerald-500/10 has-[:checked]:text-white"
             >
               <input
                 type="checkbox"
@@ -201,8 +201,8 @@ export function SettingsForm() {
       </section>
 
       {/* Routes */}
-      <section className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 className="text-sm font-semibold text-white">Pages</h2>
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Pages</h2>
         <p className="mt-1 text-xs text-zinc-500">
           Turning a page off hides its navigation links and redirects visitors
           to the home page.
@@ -211,7 +211,7 @@ export function SettingsForm() {
           {MANAGED_ROUTES.map((id) => (
             <label
               key={id}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300"
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-emerald-500/40 has-[:checked]:bg-emerald-500/10 has-[:checked]:text-white"
             >
               <input
                 type="checkbox"
@@ -230,8 +230,8 @@ export function SettingsForm() {
       </section>
 
       {/* Tools */}
-      <section className="rounded-xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 className="text-sm font-semibold text-white">Tools</h2>
+      <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Tools</h2>
         <p className="mt-1 text-xs text-zinc-500">
           Hide tools or override their display names on /tools.
         </p>
@@ -241,7 +241,7 @@ export function SettingsForm() {
               key={id}
               className="flex flex-wrap items-center gap-3 rounded-lg border border-white/10 bg-black/30 px-3 py-2"
             >
-              <label className="flex w-32 cursor-pointer items-center gap-2 text-sm text-zinc-300">
+              <label className="flex min-h-11 w-32 cursor-pointer items-center gap-2 text-sm text-zinc-300">
                 <input
                   type="checkbox"
                   checked={settings.tools[id].enabled}
@@ -273,26 +273,26 @@ export function SettingsForm() {
                   })
                 }
                 placeholder="Display name (optional)"
-                className="flex-1 min-w-40 rounded-md border border-white/10 bg-black/50 px-3 py-1.5 text-sm text-white outline-none focus:border-emerald-500/50"
+                className="min-h-11 flex-1 min-w-40 rounded-md border border-white/10 bg-black/50 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
               />
             </div>
           ))}
         </div>
       </section>
 
-      <div className="flex items-center gap-4">
+      <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-2xl border border-white/10 bg-zinc-950/90 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.4)] backdrop-blur sm:gap-4">
         <button
           type="button"
           onClick={() => void save()}
           disabled={state === "saving"}
-          className="rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-emerald-400 disabled:opacity-60"
+          className="min-h-11 rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-black transition hover:bg-emerald-400 disabled:opacity-60"
         >
           {state === "saving" ? "Saving…" : "Save settings"}
         </button>
         <button
           type="button"
           onClick={() => setSettings(structuredClone(defaultSettings))}
-          className="rounded-lg border border-white/10 px-4 py-2.5 text-sm text-zinc-400 transition hover:bg-white/5"
+          className="min-h-11 rounded-lg border border-white/10 px-4 text-sm text-zinc-400 transition hover:bg-white/5"
         >
           Reset to defaults
         </button>
