@@ -72,11 +72,14 @@ export function HeroSection() {
         </FadeIn>
       </div>
 
-      {/* Magnet portrait (delay 0.6, y 30) — the last element to arrive. */}
+      {/* Magnet portrait (delay 0.6, y 30) — the last element to arrive.
+          The wrapper carries the responsive width explicitly: an absolutely
+          positioned shrink-wrap box would otherwise be capped by the space
+          left of left-1/2 (0-width on a phone). */}
       <FadeIn
         delay={0.6}
         y={30}
-        className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 sm:bottom-0 sm:top-auto sm:translate-y-0"
+        className="absolute left-1/2 top-1/2 z-10 w-[280px] -translate-x-1/2 -translate-y-1/2 sm:bottom-0 sm:top-auto sm:w-[360px] sm:translate-y-0 lg:w-[520px]"
       >
         <Magnet padding={150} strength={3}>
           {/* eslint-disable-next-line @next/next/no-img-element -- spec asset, no Next Image pipeline for remote-free static PNG */}

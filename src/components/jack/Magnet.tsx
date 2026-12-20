@@ -56,11 +56,22 @@ export function Magnet({
   return (
     <div
       ref={ref}
-      className={className}
-      style={{ padding }}
+      className={`relative ${className ?? ""}`}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >
+      {/*
+        The padded hit area must NOT be CSS padding: padding would inflate the
+        wrapper's shrink-wrapped size and the image's `max-width: 100%` would
+        then collapse it (0-width on a phone). An absolutely positioned overlay
+        extends the pointer target without participating in layout; events
+        bubble from it to the listener below.
+      */}
+      <div
+        aria-hidden="true"
+        className="absolute"
+        style={{ inset: -padding }}
+      />
       <motion.div style={{ x, y }}>{children}</motion.div>
     </div>
   );
