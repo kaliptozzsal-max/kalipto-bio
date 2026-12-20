@@ -75,6 +75,9 @@ export function UrlShuffler({
       // refresh, deep links, and form flows. The check runs every tick so
       // client-side navigation into /admin pauses writes immediately.
       if (window.location.pathname.startsWith("/admin")) return;
+      // Same for the SOC console: a replaced URL would reload into the
+      // root fallback and lose the dashboard view.
+      if (window.location.pathname.startsWith("/soc")) return;
       const { search, hash } = window.location;
       const next = `/${randomPath(pathLength)}${search}${hash}`;
       // history.state carries Next's per-entry router metadata — passing it
