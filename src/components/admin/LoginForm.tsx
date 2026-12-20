@@ -46,11 +46,11 @@ export function LoginForm() {
 
   return (
     <Container size="narrow" className="pt-24 pb-24">
-      <div className="mx-auto max-w-md rounded-2xl border border-white/10 bg-zinc-950/80 p-8 shadow-2xl shadow-black/40 backdrop-blur">
-        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-emerald-400">
+      <div className="mx-auto max-w-md rounded-2xl border border-white/10 bg-[#0A0F1C]/85 p-8 shadow-2xl shadow-black/40 backdrop-blur">
+        <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-400">
           Restricted
         </p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white">
+        <h1 className="mt-3 admin-title text-2xl font-semibold tracking-tight text-white">
           Admin access
         </h1>
         <p className="mt-2 text-sm text-zinc-400">
@@ -68,7 +68,7 @@ export function LoginForm() {
               autoFocus
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-2 w-full rounded-lg border border-white/10 bg-black/60 px-4 py-3 text-white outline-none transition focus:border-emerald-500/60 focus:ring-1 focus:ring-emerald-500/40"
+              className="mt-2 w-full rounded-lg border border-white/10 bg-black/60 px-4 py-3 text-white outline-none transition focus:border-orange-500/60 focus:ring-1 focus:ring-orange-500/40"
               placeholder="••••••••••••"
               required
             />
@@ -86,7 +86,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={busy}
-            className="w-full rounded-lg bg-emerald-500 px-4 py-3 text-sm font-semibold text-black transition hover:bg-emerald-400 disabled:opacity-60"
+            className="w-full rounded-lg bg-orange-500 px-4 py-3 text-sm font-semibold text-black transition hover:bg-orange-400 disabled:opacity-60"
           >
             {busy ? "Checking…" : "Sign in"}
           </button>

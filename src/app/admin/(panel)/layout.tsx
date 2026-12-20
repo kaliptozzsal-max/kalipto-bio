@@ -24,21 +24,21 @@ export default async function AdminPanelLayout({
   if (!(await verifySessionToken(token))) redirect("/admin/login");
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      {/* Soft emerald aurora so the panel feels like part of the site
+    <div className="min-h-screen bg-[#0A0F1C] text-zinc-100">
+      {/* Soft orange aurora so the panel feels like part of the site
           instead of a flat utility page. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_65%_100%_at_50%_0%,rgba(16,185,129,0.12),transparent_70%)]"
+        className="pointer-events-none fixed inset-x-0 top-0 h-72 bg-[radial-gradient(ellipse_65%_100%_at_50%_0%,rgba(249,115,22,0.12),transparent_70%)]"
       />
       {/* z-[60] + opaque background: the public site navbar is fixed at
           z-50 and would otherwise float over (and intercept clicks on) the
           admin header. */}
-      <header className="sticky top-0 z-[60] border-b border-white/10 bg-zinc-950">
+      <header className="sticky top-0 z-[60] border-b border-white/10 bg-[#0A0F1C]">
         <div className="mx-auto flex max-w-6xl flex-col gap-2.5 px-3 py-3 sm:px-6 sm:py-4">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-baseline gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.3em] text-emerald-400">
+              <span className="font-mono text-xs uppercase tracking-[0.3em] text-orange-400">
                 Kalipto
               </span>
               <span className="truncate text-sm font-semibold text-white">

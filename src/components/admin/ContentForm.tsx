@@ -95,7 +95,7 @@ export function ContentForm() {
   }
 
   const field =
-    "mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20";
+    "mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-white outline-none transition-colors focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20";
 
   return (
     <div className="space-y-6">
@@ -106,7 +106,7 @@ export function ContentForm() {
       )}
 
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Site identity</h2>
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-400/90">Site identity</h2>
         <p className="mt-1 text-xs text-zinc-500">
           Leave a field empty to keep the value compiled into the code.
           Changes appear on the next page load — no redeploy needed.
@@ -169,7 +169,7 @@ export function ContentForm() {
           type="button"
           onClick={() => void save()}
           disabled={state === "saving"}
-          className="min-h-11 rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-black transition hover:bg-emerald-400 disabled:opacity-60"
+          className="min-h-11 rounded-lg bg-orange-500 px-5 text-sm font-semibold text-black transition hover:bg-orange-400 disabled:opacity-60"
         >
           {state === "saving" ? "Saving…" : "Save content"}
         </button>

@@ -61,7 +61,7 @@ export default function AdminSecretsPage() {
             {SECRET_KEYS.map(({ key, note }) => {
               const set = isSet(key);
               return (
-                <tr key={key} className="bg-zinc-950/60">
+                <tr key={key} className="bg-[#0A0F1C]/60">
                   <td className="px-4 py-3 font-mono text-xs text-zinc-200">
                     {key}
                   </td>
@@ -91,11 +91,11 @@ export default function AdminSecretsPage() {
         <table className="w-full text-left text-sm">
           <tbody className="divide-y divide-white/5">
             {PUBLIC_KEYS.map(({ key, note }) => (
-              <tr key={key} className="bg-zinc-950/60">
+              <tr key={key} className="bg-[#0A0F1C]/60">
                 <td className="px-4 py-3 font-mono text-xs text-zinc-200">
                   {key}
                 </td>
-                <td className="px-4 py-3 font-mono text-xs text-emerald-400/90">
+                <td className="px-4 py-3 font-mono text-xs text-cyan-400/90">
                   {process.env[key] || "—"}
                 </td>
                 <td className="px-4 py-3 text-zinc-500">{note}</td>

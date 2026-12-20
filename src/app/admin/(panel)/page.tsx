@@ -20,7 +20,11 @@ function Card({
   tone?: "ok" | "warn";
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-4 transition-colors duration-300 hover:border-emerald-400/25 sm:p-5">
+    <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-4 transition-colors duration-300 hover:border-orange-400/30 sm:p-5">
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-orange-500/80 via-cyan-400/50 to-transparent"
+      />
       <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 sm:text-[11px]">
         {tone && (
           <span
@@ -117,7 +121,7 @@ export default async function AdminOverviewPage() {
           </h2>
           <Link
             href="/admin/logs"
-            className="min-h-11 rounded-full px-2 text-xs font-medium text-emerald-400 transition-colors hover:text-emerald-300"
+            className="min-h-11 rounded-full px-2 text-xs font-medium text-orange-400 transition-colors hover:text-orange-300"
           >
             <span className="flex h-full items-center">View all logs →</span>
           </Link>

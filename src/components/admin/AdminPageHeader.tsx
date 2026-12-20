@@ -14,10 +14,10 @@ export function AdminPageHeader({
 }) {
   return (
     <div>
-      <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-emerald-400/90">
+      <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-400/90">
         {kicker}
       </p>
-      <h1 className="mt-2 font-[family-name:var(--font-serif)] text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+      <h1 className="mt-2 admin-title text-3xl font-bold tracking-tight text-white sm:text-3xl">
         {title}
       </h1>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-400">

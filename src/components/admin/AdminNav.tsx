@@ -44,7 +44,7 @@ export function AdminNav() {
               aria-current={active ? "page" : undefined}
               className={
                 active
-                  ? "min-h-11 shrink-0 rounded-full bg-emerald-500/15 px-4 text-sm font-medium text-emerald-300 ring-1 ring-emerald-500/30 transition-colors"
+                  ? "min-h-11 shrink-0 rounded-full bg-orange-500/15 px-4 text-sm font-medium text-orange-300 ring-1 ring-orange-500/30 transition-colors"
                   : "min-h-11 shrink-0 rounded-full px-4 text-sm text-zinc-400 transition-colors hover:bg-white/5 hover:text-white"
               }
             >

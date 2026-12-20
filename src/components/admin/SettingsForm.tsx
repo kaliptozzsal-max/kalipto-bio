@@ -120,9 +120,9 @@ export function SettingsForm() {
 
       {/* Shuffler + announcement */}
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Site behavior</h2>
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-400/90">Site behavior</h2>
         <div className="mt-4 grid gap-5 sm:grid-cols-2">
-          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-transparent px-2 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-emerald-500/30 has-[:checked]:bg-emerald-500/[0.08]">
+          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border border-transparent px-2 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-orange-500/30 has-[:checked]:bg-orange-500/[0.08]">
             <input
               type="checkbox"
               checked={settings.shuffler.enabled}
@@ -131,7 +131,7 @@ export function SettingsForm() {
                   shuffler: { ...settings.shuffler, enabled: e.target.checked },
                 })
               }
-              className="mt-1 accent-emerald-500"
+              className="mt-1 accent-orange-500"
             />
             <span>
               URL shuffler
@@ -155,7 +155,7 @@ export function SettingsForm() {
                   },
                 })
               }
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 font-mono text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+              className="mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 font-mono text-white outline-none transition-colors focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20"
             />
           </label>
           <label className="block text-sm text-zinc-300 sm:col-span-2">
@@ -166,7 +166,7 @@ export function SettingsForm() {
               value={settings.announcement}
               onChange={(e) => update({ announcement: e.target.value })}
               placeholder="e.g. New write-up published — read the archive"
-              className="mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+              className="mt-1.5 min-h-11 w-full rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-white outline-none transition-colors focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20"
             />
           </label>
         </div>
@@ -174,7 +174,7 @@ export function SettingsForm() {
 
       {/* Home sections */}
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Home sections</h2>
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-400/90">Home sections</h2>
         <p className="mt-1 text-xs text-zinc-500">
           Hide sections from the landing page without touching code.
         </p>
@@ -182,7 +182,7 @@ export function SettingsForm() {
           {HOME_SECTIONS.map((id) => (
             <label
               key={id}
-              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-emerald-500/40 has-[:checked]:bg-emerald-500/10 has-[:checked]:text-white"
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-orange-500/40 has-[:checked]:bg-orange-500/10 has-[:checked]:text-white"
             >
               <input
                 type="checkbox"
@@ -192,7 +192,7 @@ export function SettingsForm() {
                     sections: { ...settings.sections, [id]: e.target.checked },
                   })
                 }
-                className="accent-emerald-500"
+                className="accent-orange-500"
               />
               {SECTION_LABELS[id] ?? id}
             </label>
@@ -202,7 +202,7 @@ export function SettingsForm() {
 
       {/* Routes */}
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Pages</h2>
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-400/90">Pages</h2>
         <p className="mt-1 text-xs text-zinc-500">
           Turning a page off hides its navigation links and redirects visitors
           to the home page.
@@ -211,7 +211,7 @@ export function SettingsForm() {
           {MANAGED_ROUTES.map((id) => (
             <label
               key={id}
-              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-emerald-500/40 has-[:checked]:bg-emerald-500/10 has-[:checked]:text-white"
+              className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-zinc-300 transition-colors has-[:checked]:border-orange-500/40 has-[:checked]:bg-orange-500/10 has-[:checked]:text-white"
             >
               <input
                 type="checkbox"
@@ -221,7 +221,7 @@ export function SettingsForm() {
                     routes: { ...settings.routes, [id]: e.target.checked },
                   })
                 }
-                className="accent-emerald-500"
+                className="accent-orange-500"
               />
               {ROUTE_LABELS[id] ?? id}
             </label>
@@ -231,7 +231,7 @@ export function SettingsForm() {
 
       {/* Tools */}
       <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400/90">Tools</h2>
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.25em] text-cyan-400/90">Tools</h2>
         <p className="mt-1 text-xs text-zinc-500">
           Hide tools or override their display names on /tools.
         </p>
@@ -256,7 +256,7 @@ export function SettingsForm() {
                       },
                     })
                   }
-                  className="accent-emerald-500"
+                  className="accent-orange-500"
                 />
                 {titleCase(id)}
               </label>
@@ -273,7 +273,7 @@ export function SettingsForm() {
                   })
                 }
                 placeholder="Display name (optional)"
-                className="min-h-11 flex-1 min-w-40 rounded-md border border-white/10 bg-black/50 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+                className="min-h-11 flex-1 min-w-40 rounded-md border border-white/10 bg-black/50 px-3 py-2.5 text-sm text-white outline-none transition-colors focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20"
               />
             </div>
           ))}
@@ -285,7 +285,7 @@ export function SettingsForm() {
           type="button"
           onClick={() => void save()}
           disabled={state === "saving"}
-          className="min-h-11 rounded-lg bg-emerald-500 px-5 text-sm font-semibold text-black transition hover:bg-emerald-400 disabled:opacity-60"
+          className="min-h-11 rounded-lg bg-orange-500 px-5 text-sm font-semibold text-black transition hover:bg-orange-400 disabled:opacity-60"
         >
           {state === "saving" ? "Saving…" : "Save settings"}
         </button>

@@ -55,14 +55,14 @@ export function LogsViewer({
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Filter by IP, path, country, device…"
-          className="min-h-11 w-full max-w-xs rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white outline-none transition-colors focus:border-emerald-500/60 focus:ring-2 focus:ring-emerald-500/20"
+          className="min-h-11 w-full max-w-xs rounded-lg border border-white/10 bg-black/40 px-3.5 py-2.5 text-sm text-white outline-none transition-colors focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/20"
         />
-        <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 text-sm text-zinc-400 transition-colors has-[:checked]:border-emerald-500/40 has-[:checked]:text-emerald-300">
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-white/10 bg-black/30 px-3 text-sm text-zinc-400 transition-colors has-[:checked]:border-orange-500/40 has-[:checked]:text-orange-300">
           <input
             type="checkbox"
             checked={auto}
             onChange={(e) => setAuto(e.target.checked)}
-            className="accent-emerald-500"
+            className="accent-orange-500"
           />
           Auto-refresh 5s
         </label>
@@ -98,7 +98,7 @@ export function LogsViewer({
             {visible.map((e, i) => (
               <tr
                 key={`${e.t}-${i}`}
-                className="transition-colors even:bg-white/[0.015] hover:bg-emerald-500/[0.06]"
+                className="transition-colors even:bg-white/[0.015] hover:bg-orange-500/[0.06]"
               >
                 <td className="whitespace-nowrap px-3 py-2 text-zinc-500">
                   {e.t.slice(0, 19).replace("T", " ")}

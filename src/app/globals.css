@@ -1714,7 +1714,7 @@ body:has(.jack-page) {
 .admin-main select:focus-visible,
 .admin-main button:focus-visible,
 .admin-main a:focus-visible {
-  outline: 2px solid rgb(52 211 153 / 0.8);
+  outline: 2px solid rgb(249 115 22 / 0.8);
   outline-offset: 2px;
 }
 
@@ -1723,4 +1723,11 @@ body:has(.jack-page) {
    page). Scoped override — higher specificity than the bare h1/h2 rules. */
 .jack-page :is(h1, h2, h3, h4, h5, h6) {
   font-family: "Kanit", sans-serif;
+}
+
+/* Admin panel titles: the bare h1/h2 rules above point at the serif display
+   face, and Tailwind's arbitrary font-family utilities are not reliably
+   generated here — a plain scoped class is the dependable override. */
+.admin-title {
+  font-family: "Inter", "Inter Fallback", Arial, sans-serif;
 }
