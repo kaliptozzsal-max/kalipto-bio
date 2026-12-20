@@ -1,0 +1,95 @@
+"use client";
+
+import { FadeIn } from "./FadeIn";
+import { Magnet } from "./Magnet";
+import { ContactButton } from "./ContactButton";
+import { portrait } from "./data";
+
+/*
+ * Spec hero: h-screen, four-link top navigation (justify-between,
+ * #D7E2EA, uppercase, tracking-wider, text-sm → lg → 1.4rem), the
+ * .hero-heading display title at 14vw → lg 17.5vw whitespace-nowrap,
+ * a bottom bar (left paragraph + ContactButton) and the centred Magnet
+ * portrait — z-10, top-1/2 on mobile, bottom-0 from sm up.
+ */
+
+const NAV_LINKS = [
+  { label: "About", href: "#about" },
+  { label: "Price", href: "#services" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+export function HeroSection() {
+  return (
+    <section className="relative h-screen w-full overflow-hidden">
+      {/* Top navigation — fades in first (delay 0, y −20). */}
+      <FadeIn
+        delay={0}
+        y={-20}
+        className="absolute inset-x-0 top-0 z-20 px-5 pt-6 sm:px-8 sm:pt-8 lg:px-10"
+      >
+        <nav aria-label="Jack">
+          <ul className="flex items-center justify-between">
+            {NAV_LINKS.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className="text-sm uppercase tracking-wider text-[#D7E2EA] transition-opacity duration-300 hover:opacity-70 lg:text-lg xl:text-[1.4rem]"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </FadeIn>
+
+      {/* Display title (delay 0.15, y 40). */}
+      <FadeIn
+        delay={0.15}
+        y={40}
+        className="absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 px-2"
+      >
+        <h1 className="hero-heading whitespace-nowrap text-center text-[14vw] font-black uppercase leading-none tracking-tight lg:text-[17.5vw]">
+          Hi, i&apos;m jack
+        </h1>
+      </FadeIn>
+
+      {/* Bottom bar: paragraph (delay 0.35, y 20) + ContactMe (delay 0.5, y 20). */}
+      <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between gap-6 px-5 pb-6 sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
+        <FadeIn delay={0.35} y={20}>
+          <p
+            className="max-w-[160px] leading-snug text-white/80 sm:max-w-[220px] lg:max-w-[260px]"
+            style={{ fontSize: "clamp(0.75rem, 1vw + 0.5rem, 1rem)" }}
+          >
+            3D artist and designer crafting models, renders, motion and brands
+            — and the websites that carry them.
+          </p>
+        </FadeIn>
+        <FadeIn delay={0.5} y={20}>
+          <ContactButton id="contact" />
+        </FadeIn>
+      </div>
+
+      {/* Magnet portrait (delay 0.6, y 30) — the last element to arrive. */}
+      <FadeIn
+        delay={0.6}
+        y={30}
+        className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 sm:bottom-0 sm:top-auto sm:translate-y-0"
+      >
+        <Magnet padding={150} strength={3}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- spec asset, no Next Image pipeline for remote-free static PNG */}
+          <img
+            src={portrait}
+            alt="Jack, 3D creator"
+            width={1450}
+            height={1570}
+            className="h-auto w-[280px] select-none sm:w-[360px] lg:w-[520px]"
+            draggable={false}
+          />
+        </Magnet>
+      </FadeIn>
+    </section>
+  );
+}

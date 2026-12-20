@@ -52,7 +52,7 @@ export default async function AdminPanelLayout({
           <AdminNav />
         </div>
       </header>
-      <main className="relative mx-auto max-w-6xl px-3 pb-20 pt-6 sm:px-6 sm:pt-8">
+      <main className="admin-main relative mx-auto max-w-6xl px-3 pb-20 pt-6 sm:px-6 sm:pt-8">
         {children}
       </main>
     </div>

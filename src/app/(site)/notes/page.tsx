@@ -69,7 +69,7 @@ export default function NotesIndexPage() {
                     site covers what I&apos;m working on.
                   </p>
                   <div className="mt-6">
-                    <Button href="/#focus" size="sm" iconRight={<ArrowRightIcon />}>
+                    <Button href="/bio#focus" size="sm" iconRight={<ArrowRightIcon />}>
                       See my current focus
                     </Button>
                   </div>

@@ -229,6 +229,10 @@ body {
   box-shadow: 0 0 0 1px var(--color-line), 0 10px 24px -12px #0006;
   animation: pill-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) 4s both;
 }
+.pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 @keyframes pill-in {
   0% { opacity: 0; transform: translateY(8px); }
 }
@@ -269,7 +273,7 @@ const HTML = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>KALIPTO</title>
 <meta name="description" content="A point cloud portrait of a cybersecurity researcher, built from 66,000 dots. Move the light."/>
-<link rel="preconnect" href="https://cdn.jsdelivr.net"/>
+<meta name="theme-color" content="#030305"/>
 <style>${CSS}</style>
 <script type="importmap">${IMPORT_MAP}</script>
 </head>

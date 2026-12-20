@@ -1,16 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
-import { SiteBackground } from "@/components/background/SiteBackground";
-import { LocaleProvider } from "@/components/i18n/LocaleProvider";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
-import { MotionProvider } from "@/components/motion/MotionProvider";
 import { UrlShuffler } from "@/components/util/UrlShuffler";
 import { VisibilityFlag } from "@/components/util/VisibilityFlag";
-import { profileUrls, siteConfig } from "@/data/site";
+import { siteConfig } from "@/data/site";
 import { loadContentCached, loadSettingsCached } from "@/lib/admin-settings";
-import { getNavLinks } from "@/lib/navigation";
-import { safeJsonLd } from "@/lib/utils";
 import "./globals.css";
 
 /*
@@ -38,6 +31,9 @@ export const revalidate = 30;
  * negative letter-spacing (see globals.css), which is what Inter is designed for
  * at large optical sizes. Monospace uses the platform face; it only ever sets
  * small uppercase labels.
+ *
+ * (The Jack homepage declares its own Kanit faces for its own text — this
+ * preloads Inter for every other route.)
  */
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -98,48 +94,11 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-/**
- * Person schema. States only verifiable, supplied facts — no invented job
- * titles, employers, credentials or dates.
- */
-function StructuredData({
-  description,
-  location,
-}: {
-  description: string;
-  location: string;
-}) {
-  const json = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    description,
-    email: siteConfig.email,
-    telephone: siteConfig.phone,
-    address: {
-      "@type": "PostalAddress",
-      addressCountry: location,
-    },
-    knowsAbout: [...siteConfig.keywords],
-    sameAs: profileUrls,
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: safeJsonLd(json) }}
-    />
-  );
-}
-
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [settings, content] = await Promise.all([
-    loadSettingsCached(),
-    loadContentCached(),
-  ]);
+  // Shuffler cadence/on-off state is live-controlled from /admin/settings.
+  const settings = await loadSettingsCached();
 
   /*
    * The font is referenced from the stylesheet, so the browser would only
@@ -154,8 +113,6 @@ export default async function RootLayout({
     type: "font/woff2",
     crossOrigin: "anonymous",
   });
-
-  const navLinks = getNavLinks({ notes: settings.routes.notes });
 
   return (
     <html
@@ -189,40 +146,16 @@ export default async function RootLayout({
         </a>
 
         <VisibilityFlag />
-        {/* Dashboard-controlled announcement bar ("" = off). */}
-        {settings.announcement && (
-          <div
-            role="status"
-            className="relative z-40 border-b border-electric-300/25 bg-void-900/95 px-4 py-2 text-center font-mono text-[11px] uppercase tracking-widest text-electric-200"
-          >
-            {settings.announcement}
-          </div>
-        )}
         {/* Continuously randomised address bar: 60ms cadence = 1,000 updates
             per minute (drift-compensated) — see components/util/UrlShuffler.tsx.
-            Cadence and on/off state are live-controlled from /admin/settings. */}
+            Cadence and on/off state are live-controlled from /admin/settings.
+            Stays in the root so it keeps running on every surface, including
+            the Jack homepage. */}
         <UrlShuffler
           enabled={settings.shuffler.enabled}
           intervalMs={settings.shuffler.intervalMs}
         />
-        <MotionProvider>
-          <LocaleProvider>
-            <SiteBackground />
-            {/* Navigation is derived on the server — see lib/navigation.ts */}
-            <Navbar links={navLinks} />
-
-            <main id="main" tabIndex={-1}>
-              {children}
-            </main>
-
-            <Footer links={navLinks} />
-          </LocaleProvider>
-        </MotionProvider>
-
-        <StructuredData
-          description={content.description || siteConfig.description}
-          location={content.location || siteConfig.location}
-        />
+        {children}
       </body>
     </html>
   );

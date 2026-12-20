@@ -28,7 +28,7 @@ export function EmptyState({ filtered = false }: { filtered?: boolean }) {
             </p>
             {!filtered && (
               <div className="mt-6">
-                <Button href="/#focus" size="sm" iconRight={<ArrowRightIcon />}>
+                <Button href="/bio#focus" size="sm" iconRight={<ArrowRightIcon />}>
                   See my current focus
                 </Button>
               </div>

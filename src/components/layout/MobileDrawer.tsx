@@ -159,7 +159,9 @@ export function MobileDrawer({
                     : false;
 
                 const href =
-                  link.kind === "anchor" && !isHome ? `/${link.href}` : link.href;
+                  link.kind === "anchor" && !isHome
+                    ? `/bio${link.href}`
+                    : link.href;
 
                 const row = (
                   <>
@@ -228,7 +230,7 @@ export function MobileDrawer({
 
             {/* Primary action, deliberately the largest target in the drawer. */}
             <m.a
-              href={isHome ? "#contact" : "/#contact"}
+                        href={isHome ? "#contact" : "/bio#contact"}
               onClick={onClose}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}

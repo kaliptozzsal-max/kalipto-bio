@@ -148,7 +148,7 @@ const nextConfig: NextConfig = {
       fallback: [
         {
           source:
-            "/:slug((?!api(?:/|$)|_next(?:/|$)|tools(?:/|$)|notes(?:/|$)|arcade(?:/|$)|challenge(?:/|$)|open-source(?:/|$)|void(?:/|$)|favicon\\.ico$).+)",
+            "/:slug((?!api(?:/|$)|_next(?:/|$)|jack(?:/|$)|tools(?:/|$)|notes(?:/|$)|arcade(?:/|$)|challenge(?:/|$)|open-source(?:/|$)|void(?:/|$)|favicon\\.ico$).+)",
           destination: "/",
         },
       ],

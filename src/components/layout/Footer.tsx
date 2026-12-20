@@ -18,7 +18,7 @@ export function Footer({ links }: { links: readonly NavLink[] }) {
   const secondaryRoutes = [
     { label: labels.openSource, href: "/open-source" },
     { label: labels.devTools, href: "/tools" },
-    { label: labels.backToTop, href: "/#top" },
+    { label: labels.backToTop, href: "/bio#top" },
   ] as const;
 
   return (
@@ -58,7 +58,7 @@ export function Footer({ links }: { links: readonly NavLink[] }) {
               {links.map((link) => (
                 <li key={link.href}>
                   <a
-                    href={link.kind === "anchor" ? `/${link.href}` : link.href}
+                    href={link.kind === "anchor" ? `/bio${link.href}` : link.href}
                     className="-mx-2 flex min-h-11 items-center rounded-lg px-2 text-sm text-ink-muted transition-colors duration-300 active:bg-white/[0.05] hover:text-ink sm:mx-0 sm:px-0 sm:text-[0.8125rem] lg:inline-flex lg:min-h-0"
                   >
                     {labels[link.label] ?? link.label}

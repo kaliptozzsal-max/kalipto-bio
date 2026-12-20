@@ -47,7 +47,7 @@ export default function NotFound() {
           <Button href="/" size="lg" iconRight={<ArrowRightIcon />}>
             Back to homepage
           </Button>
-          <Button href="/#contact" size="lg" variant="secondary">
+          <Button href="/bio#contact" size="lg" variant="secondary">
             Report a broken link
           </Button>
         </div>

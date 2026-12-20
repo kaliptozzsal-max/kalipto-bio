@@ -22,7 +22,9 @@ const HIDE_THRESHOLD = 8;
 
 export function Navbar({ links }: { links: readonly NavLink[] }) {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  // The bio experience now lives at /bio (the Jack portfolio took over "/"),
+  // so section anchors resolve against /bio rather than the Jack homepage.
+  const isHome = pathname === "/bio";
   const drawerId = useId();
   const { locale } = useLocale();
   const labels = navLabels[locale];
@@ -35,12 +37,12 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
   const toggleRef = useRef<HTMLButtonElement>(null);
 
   /**
-   * Section anchors only resolve on the home page, so from any other route they
-   * are rewritten to `/#section`. Same-document fragment navigation still
-   * smooth-scrolls when you are already on `/`.
+   * Section anchors only resolve on the bio page, so from any other route they
+   * are rewritten to `/bio#section`. Same-document fragment navigation still
+   * smooth-scrolls when you are already on `/bio`.
    */
   const hrefFor = (link: NavLink) =>
-    link.kind === "anchor" && !isHome ? `/${link.href}` : link.href;
+    link.kind === "anchor" && !isHome ? `/bio${link.href}` : link.href;
 
   const sectionKey = links
     .filter((link) => link.kind === "anchor")
@@ -242,7 +244,7 @@ export function Navbar({ links }: { links: readonly NavLink[] }) {
               <span className="hidden shrink-0 sm:inline-flex">
                 <Magnetic>
                 <a
-                  href={isHome ? "#contact" : "/#contact"}
+                  href={isHome ? "#contact" : "/bio#contact"}
                   className="inline-flex h-11 items-center whitespace-nowrap rounded-full border border-electric-400/45 bg-gradient-to-br from-electric-600 to-electric-700 px-3.5 text-[0.8125rem] font-medium text-white shadow-[0_8px_24px_-12px_var(--color-electric-500)] transition-all duration-300 hover:border-electric-300/70 hover:shadow-[0_12px_30px_-10px_var(--color-electric-400)] lg:h-9"
                 >
                   {labels.cta}

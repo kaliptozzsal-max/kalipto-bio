@@ -20,7 +20,7 @@ function Card({
   tone?: "ok" | "warn";
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-4 sm:p-5">
+    <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-white/[0.02] p-4 transition-colors duration-300 hover:border-emerald-400/25 sm:p-5">
       <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-500 sm:text-[11px]">
         {tone && (
           <span

@@ -16,6 +16,10 @@ const eslintConfig = defineConfig([
     // directory. It ships its own eslint and TypeScript configs, so linting it
     // from here only produces noise about code this project does not own.
     "kaliptotop/**",
+    // Static assets: `public/hero/vendor/` is vendored three.js (shipped
+    // verbatim under the site's script CSP) and other files here are runtime
+    // assets, not project source — linting vendored code only produces noise.
+    "public/**",
   ]),
 ]);
 

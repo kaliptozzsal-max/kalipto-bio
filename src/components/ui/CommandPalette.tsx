@@ -176,12 +176,12 @@ export function CommandPalette({
         return;
       }
       if (item.kind === "section") {
-        const onHome = window.location.pathname === "/";
-        if (onHome && item.href.startsWith("#")) {
+        const onBio = window.location.pathname === "/bio";
+        if (onBio && item.href.startsWith("#")) {
           window.location.hash = item.href.slice(1);
           return;
         }
-        window.location.href = onHome ? item.href : `/${item.href}`;
+        window.location.href = onBio ? item.href : `/bio${item.href}`;
         return;
       }
       router.push(item.href);
