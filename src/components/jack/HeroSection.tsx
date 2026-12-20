@@ -8,7 +8,8 @@ import { portrait } from "./data";
 /*
  * Spec hero: h-screen, four-link top navigation (justify-between,
  * #D7E2EA, uppercase, tracking-wider, text-sm → lg → 1.4rem), the
- * .hero-heading display title at 14vw → lg 17.5vw whitespace-nowrap,
+ * .hero-heading display title at 11.5vw → lg 14vw whitespace-nowrap (sized so
+     * "Hi, i'm kalipto" spans the full bleed like the original line did),
  * a bottom bar (left paragraph + ContactButton) and the centred Magnet
  * portrait — z-10, top-1/2 on mobile, bottom-0 from sm up.
  */
@@ -29,7 +30,7 @@ export function HeroSection() {
         y={-20}
         className="absolute inset-x-0 top-0 z-20 px-5 pt-6 sm:px-8 sm:pt-8 lg:px-10"
       >
-        <nav aria-label="Jack">
+        <nav aria-label="Main">
           <ul className="flex items-center justify-between">
             {NAV_LINKS.map((link) => (
               <li key={link.label}>
@@ -51,8 +52,8 @@ export function HeroSection() {
         y={40}
         className="absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 px-2"
       >
-        <h1 className="hero-heading whitespace-nowrap text-center text-[14vw] font-black uppercase leading-none tracking-tight lg:text-[17.5vw]">
-          Hi, i&apos;m jack
+        <h1 className="hero-heading whitespace-nowrap text-center text-[11.5vw] font-black uppercase leading-none tracking-tight lg:text-[14vw]">
+          Hi, i&apos;m kalipto
         </h1>
       </FadeIn>
 
@@ -63,8 +64,8 @@ export function HeroSection() {
             className="max-w-[160px] leading-snug text-white/80 sm:max-w-[220px] lg:max-w-[260px]"
             style={{ fontSize: "clamp(0.75rem, 1vw + 0.5rem, 1rem)" }}
           >
-            3D artist and designer crafting models, renders, motion and brands
-            — and the websites that carry them.
+            Cybersecurity researcher and UX/UI designer building secure
+            products, applied AI — and the automation that carries them.
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
@@ -85,7 +86,7 @@ export function HeroSection() {
           {/* eslint-disable-next-line @next/next/no-img-element -- spec asset, no Next Image pipeline for remote-free static PNG */}
           <img
             src={portrait}
-            alt="Jack, 3D creator"
+            alt="Van Sokunvisal (Kalipto)"
             width={1450}
             height={1570}
             className="h-auto w-[280px] select-none sm:w-[360px] lg:w-[520px]"

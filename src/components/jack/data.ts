@@ -33,7 +33,7 @@ export const aboutCorners = {
 export const portrait = "/jack/portrait.png";
 
 export const aboutCopy =
-  "With more than five years of experience in the creative industry, I focus on what I truly enjoy — creating 3D models, renders, motion design, branding and websites for clients and agencies around the world. I value simplicity, clarity and purpose in every project I take on, and I truly enjoy building and creating digital experiences together!";
+  "My name is Van Sokunvisal, known online as Kalipto. Based in Cambodia, I work across cybersecurity, artificial intelligence and workflow automation. I study how systems fail and how to harden them — from web and API security testing to dependable services and practical tools that simplify complex work.";
 
 export const services = [
   {
