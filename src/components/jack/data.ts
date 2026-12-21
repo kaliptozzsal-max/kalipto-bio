@@ -33,7 +33,7 @@ export const aboutCorners = {
 export const portrait = "/jack/portrait.png";
 
 export const aboutCopy =
-  "My name is Van Sokunvisal, known online as Kalipto. Based in Cambodia, I work across cybersecurity, artificial intelligence and workflow automation. I study how systems fail and how to harden them — from web and API security testing to dependable services and practical tools that simplify complex work.";
+  "My name is Van Sokunvisal, known online as Kalipto — a cybersecurity researcher based in Cambodia. I test how web applications and APIs fail, harden what I find, and build the AI and automation that keep those defenses running. My focus is practical security engineering: attack-surface reduction, secure configuration, and tools that make complex security work repeatable.";
 
 export const services = [
   {

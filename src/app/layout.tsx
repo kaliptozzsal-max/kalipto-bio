@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import { UrlShuffler } from "@/components/util/UrlShuffler";
 import { VisibilityFlag } from "@/components/util/VisibilityFlag";
+import { InspectGuard } from "@/components/util/InspectGuard";
 import { siteConfig } from "@/data/site";
 import { loadContentCached, loadSettingsCached } from "@/lib/admin-settings";
 import "./globals.css";
@@ -146,6 +147,9 @@ export default async function RootLayout({
         </a>
 
         <VisibilityFlag />
+        {/* Production-only anti-inspect on public routes (/admin exempt) —
+            see components/util/InspectGuard.tsx. */}
+        <InspectGuard />
         {/* Continuously randomised address bar: 60ms cadence = 1,000 updates
             per minute (drift-compensated) — see components/util/UrlShuffler.tsx.
             Cadence and on/off state are live-controlled from /admin/settings.

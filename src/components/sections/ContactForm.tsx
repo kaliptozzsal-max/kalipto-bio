@@ -12,6 +12,10 @@ import {
 } from "@/components/ui/Icon";
 import { contactCopy } from "@/data/translations";
 import {
+  API_CLIENT_HEADER,
+  API_CLIENT_VALUE,
+} from "@/lib/api-client-header";
+import {
   CONTACT_LIMITS,
   EMPTY_CONTACT,
   validateContact,
@@ -139,7 +143,10 @@ export function ContactForm() {
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          [API_CLIENT_HEADER]: API_CLIENT_VALUE,
+        },
         body: JSON.stringify(result.data),
       });
 

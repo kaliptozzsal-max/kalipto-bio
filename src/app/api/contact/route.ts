@@ -1,6 +1,10 @@
 import type { NextRequest } from "next/server";
 import { siteConfig } from "@/data/site";
 import {
+  API_CLIENT_HEADER,
+  API_CLIENT_VALUE,
+} from "@/lib/api-client-header";
+import {
   apiJson,
   createRateLimiter,
   isTrustedOrigin,
@@ -109,6 +113,12 @@ async function deliver(payload: ContactMessage): Promise<Delivery> {
 export async function POST(request: NextRequest) {
   if (!isTrustedOrigin(request)) {
     return apiJson({ message: "Forbidden origin." }, 403);
+  }
+
+  // First-party client header: casual scripts and cross-origin callers
+  // never send it (see lib/api-client-header.ts for the reasoning).
+  if (request.headers.get(API_CLIENT_HEADER) !== API_CLIENT_VALUE) {
+    return apiJson({ message: "Forbidden." }, 403);
   }
 
   if (isRateLimited(request)) {

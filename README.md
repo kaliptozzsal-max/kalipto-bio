@@ -1,6 +1,7 @@
 # kalipto-bio
 
-Personal portfolio for **Kalipto** — cybersecurity, AI and automation.
+Personal portfolio, biography, and security lab for **Van Sokunvisal
+(Kalipto)** — cybersecurity, UX/UI design, applied AI, and automation.
 
 **Live at [kaliptosal.com](https://kaliptosal.com)**
 
@@ -12,49 +13,57 @@ Personal portfolio for **Kalipto** — cybersecurity, AI and automation.
 
 ## Overview
 
-A single-page portfolio with a notes section, built as a static site with two
-live data sources: repositories read from the GitHub API, and contact form
-submissions delivered over the Telegram Bot API.
+One Next.js application wearing several hats:
 
-Two principles shaped the code, and both are worth knowing before changing
+| Route       | What it is                                                                |
+| ----------- | ------------------------------------------------------------------------- |
+| `/`         | Display homepage — hero, services, projects, about, contact.              |
+| `/bio`      | Long-form biography — skills, methodology, personal archive, contact.      |
+| `/notes`    | MDX notes with RSS, Atom, and JSON feeds.                                 |
+| `/open-source` | Repositories pulled from the GitHub API.                              |
+| `/tools`    | Browser-utility suite (JWT, UUID, regex, hash, timestamp, …).             |
+| `/challenge`, `/arcade`, `/void` | CTF-style puzzles and easter eggs.                     |
+| `/soc`      | Mock SOC dashboard (react-recharts, world map, risk matrix) — a study aid, not a product. |
+| `/admin`    | Session-authenticated content/settings dashboard backed by Redis.         |
+
+Two principles shape the code, and both are worth knowing before changing
 anything:
 
 **Content is factual.** No invented projects, statistics, job history or
 credentials. Where there is nothing real to show, the relevant section hides
-itself rather than displaying placeholders. A "Current Focus" section describes
-what is being learned instead of claiming finished work.
+itself rather than displaying placeholders.
 
-**Features degrade instead of breaking.** No environment variable is required to
-build or run. An unset GitHub username hides the Projects section; an unset
-Telegram token makes the contact form fall back to a message telling the sender
-to reach out directly. This is why CI can run a production build with no secrets
-configured.
+**Features degrade instead of breaking.** No environment variable is required
+to build or run. Unset delivery tokens make the contact form fall back to a
+direct-message hint; unset Redis hides dashboard-only features. This is why CI
+can run a production build with no secrets configured.
 
-Measured Lighthouse on throttled mobile: **93** performance, **100**
-accessibility, **100** best practices, **100** SEO. Desktop is 100 across all
-four.
+## Security architecture
 
-## Features
+The hardening is layered on purpose — no single trick is treated as a
+boundary:
 
-- **Derived navigation** — Projects and Notes links appear only once there is
-  real content behind them, and disappear again if there is not.
-- **GitHub projects** — repositories fetched from the GitHub REST API, sorted by
-  stars then recency, revalidated hourly. Forks, archived and private repos are
-  filtered out.
-- **Contact form** — validation logic shared between client and server, a
-  honeypot field, coarse rate limiting, and parallel independent delivery to
-  Telegram and email so one failing does not lose the message.
-- **Notes** — MDX with YAML frontmatter, drafts, reading time, RSS feed,
-  per-note Open Graph images, sitemap entries, and build-time syntax
-  highlighting via Shiki (no client-side JavaScript for code blocks).
-- **SEO** — per-route metadata, canonical URLs, Open Graph and Twitter cards,
-  generated favicons and social images, `robots.txt`, `sitemap.xml`, JSON-LD
-  `Person` and `BlogPosting` structured data.
-- **Accessibility** — WCAG AA contrast throughout, a skip link, focus-visible
-  outlines, keyboard-trappable mobile menu, and `prefers-reduced-motion`
-  honoured globally.
-- **Security** — hardening headers, `/.well-known/security.txt` per RFC 9116,
-  CodeQL scanning, and Dependabot on both npm and Actions.
+- **Edge request filter** (`src/proxy.ts`, Next.js 16 proxy): refuses known
+  scraper user agents and empty UAs, answers scanner paths (`/.env`,
+  `/wp-admin`, …) with 404s, blocks cross-site state-changing API calls at the
+  edge, enforces the admin session guard, honours dashboard route-visibility
+  settings, and records visitor logs.
+- **Public API hardening**: contact POSTs require a first-party client header
+  (`src/lib/api-client-header.ts`) plus an origin check, coarse rate limiting,
+  a honeypot field, and shared client/server validation.
+- **Anti-inspect guard** (`src/components/util/InspectGuard.tsx`): in
+  production, right-click and DevTools keyboard shortcuts are suppressed on
+  public routes — `/admin` stays exempt so the dashboard remains debuggable.
+  This is cosmetic deterrence for casual visitors, never a security boundary.
+- **URL shuffler** (`src/components/util/UrlShuffler.tsx`): the address bar
+  rewrites to a fresh random path every 60 ms via `history.replaceState`, so
+  shared URLs reveal nothing; unmatched paths fall back to the homepage.
+- **Admin auth**: signed session cookie (24 h), login rate limiter
+  (10 attempts / 15 min), and a defence-in-depth re-check inside every
+  `/api/admin/*` handler.
+- **Headers and scanning**: CSP and hardening headers from `next.config.ts`,
+  `/.well-known/security.txt`, CodeQL scanning, and Dependabot on both npm and
+  Actions. Vulnerability reports follow [SECURITY.md](SECURITY.md).
 
 ## Tech stack
 
@@ -63,25 +72,28 @@ four.
 | Framework  | Next.js 16 (App Router, Turbopack)        |
 | Language   | TypeScript (strict)                       |
 | Styling    | Tailwind CSS v4                           |
-| Animation  | Framer Motion (`LazyMotion` + `m`)        |
+| Animation  | Framer Motion                             |
+| Charts/map | Recharts, react-simple-maps               |
+| State/data | Upstash Redis (settings, logs, rate limits) |
 | Content    | MDX, `gray-matter`, Shiki                 |
-| Icons      | `react-icons` plus hand-rolled inline SVG  |
+| Fonts      | Inter, Kanit, JetBrains Mono — self-hosted |
+| Icons      | `react-icons` plus hand-rolled inline SVG |
 | Hosting    | Vercel                                    |
 
 A few decisions that look unusual on purpose, each documented in the file where
 it applies:
 
-- **One font family.** Any font used by text in the first viewport is fetched at
-  the highest priority, ahead of scripts. A second display face cost ~34 KB of
-  critical-path bytes, so headings get their character from weight and tracking
-  instead.
+- **One first-viewport font family.** Any font used by text in the first
+  viewport is fetched at the highest priority, ahead of scripts. A second
+  display face cost ~34 KB of critical-path bytes, so most headings get their
+  character from weight and tracking instead (the display homepage loads its
+  own Kanit faces for its own text).
 - **Inter is self-hosted in the stylesheet, not via `next/font`.** `next/font`
   emits its `@font-face` rules as a second render-blocking stylesheet, which
   cost roughly 600 ms of LCP on throttled mobile.
 - **Ambient background motion is CSS, not Framer Motion.** A JavaScript
   animation loop that never ends occupies the main thread for the life of the
-  page — those three drifting shapes alone added over two seconds of Total
-  Blocking Time. Framer Motion drives everything the user triggers.
+  page — Framer Motion drives everything the user triggers.
 - **CSS inlining is off.** It made the compressed HTML ~38 KB larger while
   saving a ~13 KB stylesheet.
 
@@ -104,24 +116,30 @@ specifies, which is what CI does too.
 
 ## Configuration
 
-Every value is optional. Put real values in `.env.local`, which is git-ignored.
+Every value is optional for building and running the site. Put real values in
+`.env.local`, which is git-ignored.
 
 > **`.env.example` is committed.** It is the template. Never put real values in
 > it.
 
-| Variable               | Purpose                                                        |
-| ---------------------- | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin. Defaults to the production URL.               |
-| `TELEGRAM_BOT_TOKEN`   | From [@BotFather](https://t.me/BotFather). Contact delivery.     |
-| `TELEGRAM_CHAT_ID`     | Your chat id — see `npm run telegram:chat-id`.                  |
-| `RESEND_API_KEY`       | Optional email delivery alongside Telegram.                     |
-| `CONTACT_FROM_EMAIL`   | Sender on a domain verified with your mail provider.             |
-| `CONTACT_TO_EMAIL`     | Recipient. Defaults to the address in `src/data/site.ts`.        |
-| `GITHUB_TOKEN`         | Raises the GitHub API rate limit from 60 to 5,000 requests/hour. |
+| Variable                 | Purpose                                                        |
+| ------------------------ | -------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`   | Canonical origin. Defaults to the production URL.               |
+| `TELEGRAM_BOT_TOKEN`     | From [@BotFather](https://t.me/BotFather). Contact delivery.     |
+| `TELEGRAM_CHAT_ID`       | Your chat id — see `npm run telegram:chat-id`.                  |
+| `RESEND_API_KEY`         | Optional email delivery alongside Telegram.                     |
+| `CONTACT_FROM_EMAIL`     | Sender on a domain verified with your mail provider.            |
+| `CONTACT_TO_EMAIL`       | Recipient. Defaults to the address in `src/data/site.ts`.       |
+| `GITHUB_TOKEN`           | Raises the GitHub API rate limit from 60 to 5,000 requests/hour. |
+| `ADMIN_PASSWORD`         | Password for the `/admin` dashboard login.                      |
+| `SESSION_SECRET`         | Signs the admin session cookie. Set a long random string.       |
+| `UPSTASH_REDIS_REST_URL` | Redis REST endpoint for settings, logs, and rate limits.        |
+| `UPSTASH_REDIS_REST_TOKEN` | Its token.                                                    |
+| `VOID_SESSION_SECRET`    | Optional; signs `/void` challenge cookies (falls back safely).  |
 
 Public, non-secret configuration lives in [`src/data/site.ts`](src/data/site.ts):
-name, roles, location, contact channels, and `githubUsername` — the one value
-that switches the Projects section on.
+name, roles, location, contact channels, and `githubUsername` — the value that
+feeds the open-source surface.
 
 ### Telegram setup
 
@@ -146,23 +164,32 @@ that switches the Projects section on.
 
 Run `npm run verify` before pushing; it is exactly what CI enforces.
 
+Verification beyond the build is a set of Playwright suites (admin flows, CTF,
+URL shuffler, hero, SOC dashboard, full-page audit) that run against a local
+dev server or the live site. They live alongside this project as local
+harnesses rather than in the repository, because they encode environment-specific
+credentials.
+
 ### Project structure
 
 ```
 src/
-├── app/                     routes, metadata, API, generated icons and OG images
-│   ├── api/contact/         contact form endpoint
-│   └── notes/               notes index, [slug] page, RSS feed
+├── app/
+│   ├── page.tsx               display homepage
+│   ├── (site)/                bio, notes, tools, challenge, open-source, …
+│   ├── admin/                 login + dashboard panel (session-guarded)
+│   ├── soc/                   mock SOC console route
+│   └── api/                   contact, admin, challenge, void endpoints
 ├── components/
-│   ├── background/          mesh gradient, aurora, particles, cursor spotlight
-│   ├── layout/              navbar, footer
-│   ├── motion/              Framer Motion provider and reveal primitives
-│   ├── sections/            hero, about, skills, focus, projects, stack, contact
-│   └── ui/                  button, card, container, icons, headings, tags
-├── content/notes/           MDX notes (`_`-prefixed files are ignored)
-├── data/                    site config, skills, focus areas, tech stack
-├── lib/                     GitHub client, notes loader, Telegram, validation
-└── mdx-components.tsx       MDX element styling (required by @next/mdx)
+│   ├── jack/                  display homepage sections (hero, services, …)
+│   ├── sections/              biography-page sections (about, skills, …)
+│   ├── soc/                   SOC dashboard components
+│   ├── util/                  URL shuffler, visibility flag, inspect guard
+│   └── ui/                    button, card, icons, command palette, …
+├── content/notes/             MDX notes (`_`-prefixed files are ignored)
+├── data/                      site config, translations, memories
+├── lib/                       Redis settings, auth, api security, Telegram
+└── proxy.ts                   edge request filter (Next.js 16 proxy)
 ```
 
 ### Writing a note
@@ -198,9 +225,6 @@ Two things worth checking:
   source for canonical tags, Open Graph URLs, the sitemap and the RSS feed —
   pointing at a domain you do not control tells search engines someone else owns
   your content.
-
-The site builds fully statically apart from `/api/contact` and `/notes/rss.xml`,
-so it works on any Node host or, with minor changes, as a static export.
 
 ## Contributing
 

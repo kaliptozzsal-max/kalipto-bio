@@ -63,12 +63,13 @@ export const aboutCopy = {
     titleBefore: "About",
     titleAccent: "Van Sokunvisal",
     subtitle:
-      "Background, engineering discipline, and the principles behind my work.",
+      "Background, engineering discipline, and the security practice behind my work.",
     p1Before: "My name is",
     p1Mid: "(known online as",
     p1After:
       "). Based in Cambodia, I work across cybersecurity, artificial intelligence, and workflow automation.",
-    p2: "I study how systems fail and how to harden them, from web and API security testing to dependable backend services, developer utilities, and practical tools that simplify complex work.",
+    p2:
+      "My work sits where security testing meets engineering: probing web applications and APIs for real weaknesses, hardening what I find, and building the dependable services and automation that keep those defenses running every day.",
     values: [
       {
         title: "Curious",
@@ -196,7 +197,7 @@ export const skillsCopy = {
     showAll: "Show all",
     primaryBadge: "Primary",
     cyberSadQuote:
-      "I failed on my cybersecurity path more times than I succeeded, carrying those quiet losses alone while rebuilding from root causes.",
+      "Security is root-cause work: every failed test and dead end becomes diagnostic material that sharpens the fundamentals.",
     categoryTitles: {
       Cybersecurity: "Cybersecurity",
       "UX / UI Design": "UX / UI Design",
@@ -206,7 +207,7 @@ export const skillsCopy = {
     } as Record<string, string>,
     disciplineNotes: {
       Cybersecurity:
-        "Honestly, I failed on my cybersecurity path, especially in bug bounty and late-night testing, carrying those disappointments alone. Those losses pushed me back into deep web, API, and root-cause fundamentals.",
+        "Hands-on web and API security testing with a root-cause discipline: map trust boundaries and authentication flows, validate every input, trace each finding to the weakness underneath, and verify the fix — the rigor bug bounty work demands, applied methodically.",
       "UX / UI Design":
         "Structuring editorial hierarchy, responsive grids, accessible contrast, and purposeful motion so complex systems feel intuitive and calm.",
       "Artificial Intelligence":
