@@ -3,6 +3,7 @@
 import { FadeIn } from "./FadeIn";
 import { Magnet } from "./Magnet";
 import { ContactButton } from "./ContactButton";
+import { BioButton3D } from "./BioButton3D";
 import { portrait } from "./data";
 
 /*
@@ -67,6 +68,10 @@ export function HeroSection() {
             Cybersecurity researcher and UX/UI designer building secure
             products, applied AI — and the automation that carries them.
           </p>
+          {/* 3D CTA → /bio, stacked under the intro copy. */}
+          <div className="mt-4 sm:mt-5">
+            <BioButton3D />
+          </div>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
           <ContactButton id="contact" />
